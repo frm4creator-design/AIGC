@@ -1,5 +1,69 @@
 {
   "catalog": 2,
+  "creator": {
+    "aidramaCuts": {
+      "host": [
+        4,
+        5,
+        4,
+        6,
+        6,
+        6
+      ],
+      "screen": [
+        4,
+        5,
+        4,
+        5,
+        6,
+        6
+      ],
+      "sketch": [
+        3,
+        4,
+        5,
+        5,
+        6,
+        4,
+        4
+      ]
+    },
+    "date": "2026-12-22",
+    "discussion": [
+      {
+        "points": 161,
+        "posted": 1797352249,
+        "subject": "ChatGPT",
+        "url": "https://news.ycombinator.com/item?id=50906936"
+      },
+      {
+        "points": 89,
+        "posted": 1797788158,
+        "subject": "ChatGPT",
+        "url": "https://news.ycombinator.com/item?id=50979301"
+      }
+    ],
+    "rotation": [
+      [
+        "2026-12-22",
+        []
+      ]
+    ],
+    "sampledUTC": 1797918854,
+    "samples": {},
+    "unavailable": [
+      "mshaffuan",
+      "Zach King",
+      "Theoretically Media",
+      "Matt Wolfe",
+      "Futurepedia",
+      "AI實驗室",
+      "Dr. Jackei",
+      "The AI Advantage",
+      "OpenAI"
+    ],
+    "videos": []
+  },
   "day": "2026-12-22",
   "departments": {
     "AI video generation": {
