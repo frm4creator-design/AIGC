@@ -2,7 +2,7 @@ name: Rehearse studio improvements
 on:
   workflow_dispatch:
   schedule:
-    - cron: '37 */6 * * *'
+    - cron: '37 3 * * 1'
   push:
     branches: [main]
     paths: [bench.py, craft.py, rehearse.py, .github/workflows/replay.yml]
@@ -35,4 +35,4 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/checks"
           source "$RUNNER_TEMP/checks/bin/activate"
           python3 -m pip install Pillow numpy
-          python3 -B lab/rehearse.py studio --full
+          python3 -B lab/rehearse.py studio --full --discoveries
