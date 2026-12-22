@@ -8,7 +8,9 @@ import tempfile
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
-from clip_meter import measure
+def measure(path, model):
+    from clip_meter import measure as analyze
+    return analyze(path, model)
 
 PLATFORMS = {
     'TikTok': r'https://(?:(?:(?:www\.)?tiktok\.com/@[a-zA-Z0-9._]{1,32}/video/\d{15,22})|(?:v[tm]\.tiktok\.com/[A-Za-z0-9]{5,20}))/?',
@@ -57,7 +59,7 @@ def eligible(p,site):
     if re.search(r'unknown (?:source|author)|original creator is unknown|deletion request|possible copyvio|no permission|fair use',raw,re.I):
         return
     # A citation to a song or unrelated site in the description is insufficient.
-    fields = re.findall(r'^\s*\|\s*(?:source|other versions)\s*=\s*(.*?)(?=\n\s*(?:\||\}\})|\Z)',raw,re.I|re.M|re.S)
+    fields = re.findall(r'^[ \t]*\|[ \t]*(?:source|other versions)[ \t]*=(.*?)(?=\n[ \t]*(?:\||\}\})|\Z)',raw,re.I|re.M|re.S)
     posts = {u.split('?')[0] for f in fields for u in re.findall(r'https://[^\s\]|}<>"]+',f)
              if re.fullmatch(PLATFORMS[site],u.split('?')[0])}
     if len(posts)!=1:
@@ -67,7 +69,7 @@ def eligible(p,site):
                 license=license_name,post=posts.pop(),_url=url,_size=i['size'])
 
 
-def candidates(site,picks,day):
+def candidates(site,picks,day,seen_pages=()):
     term = 'tiktok.com' if site=='TikTok' else 'instagram.com/reel'
     search = 'filetype:video insource:"'+term+'"'
     # Try exact chart IDs before unrelated production references.
@@ -76,23 +78,33 @@ def candidates(site,picks,day):
     if wanted:
         attempts.append(dict(generator='search',gsrnamespace=6,gsrlimit=5,
                              gsrsearch=search+' ('+' OR '.join('insource:"'+key+'"' for key in wanted)+')'))
-    attempts.append(dict(pageids=str(PREFERRED[site])))
-    attempts.append(dict(generator='search',gsrnamespace=6,gsrlimit=30,gsrsort='create_timestamp_desc',
-                         gsrsearch=search+' -insource:realdonaldtrump -insource:whitehouse',
-                         gsroffset=(day.toordinal()%5)*30))
+    if PREFERRED[site] not in seen_pages:
+        attempts.append(dict(pageids=str(PREFERRED[site])))
+    # Check the most recent pool before a rotating older page. Older pages can be empty.
+    for offset in (0,42+(day.toordinal()%3)*30):
+        attempts.append(dict(generator='search',gsrnamespace=6,gsrlimit=42 if not offset else 30,
+                             gsrsort='create_timestamp_desc',gsroffset=offset,
+                             gsrsearch=search+' -insource:realdonaldtrump -insource:whitehouse'))
     for params in attempts:
         try:
             pages = query(**params)
         except Exception:
             continue
-        for p in sorted(pages,key=lambda r:r.get('index',0)):
+        def rank(page):
+            label = page.get('title','').casefold()
+            craft = any(word in label for word in ('story','tutorial','teach','workflow','edit','animation','video art','history'))
+            return (not craft,page.get('index',0))
+        for p in sorted(pages,key=rank):
             try:
                 candidate = eligible(p,site)
                 if candidate:
                     candidate['onChart'] = any(urlsplit(x['url']).path.strip('/')==
                         urlsplit(candidate['post']).path.strip('/') for x in picks)
-                    if ' OR ' in params.get('gsrsearch','') and not candidate['onChart']:
-                        continue
+                    if not candidate['onChart']:
+                        if any(key in params.get('gsrsearch','') for key in wanted):
+                            continue
+                        if re.search(r'/@(?:jd|cabinet|whitehouse|realdonaldtrump)/',candidate['post'],re.I):
+                            continue
                     yield candidate
             except (ValueError,KeyError,IndexError,TypeError):
                 continue
@@ -107,7 +119,7 @@ def collect(state,charts,day,model):
     for site in PLATFORMS:
         picks = charts.get(site,{}).get('picks',[])[:2]
         report['status'][site] = 'no_new_eligible_copy'
-        for item in candidates(site,picks,day):
+        for item in candidates(site,picks,day,seen):
             if item['page'] in seen or any(item['post']==x['post'] for x in past):
                 continue
             seen.append(item['page'])
