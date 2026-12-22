@@ -26,6 +26,27 @@ def response(video=True, audio=True, invalidate=None):
 
 
 class VideoStudy(unittest.TestCase):
+    def test_creator_rotation_and_provenance(self):
+        import creator_signals
+        data=selection()
+        shorts=data["creator"]["shortForm"]
+        ids=["x"*11,"y"*11]
+        shorts["references"]=[dict(channel=n,channelId=creator_signals.SHORTS_CREATORS[n],
+                               views=50,creative=True,url="https://www.youtube.com/shorts/"+vid)
+                               for n,vid in zip(v.CREATORS,ids)]
+        p=v.plan(data,{},NOW,True)
+        self.assertIn(p["candidate"],ids)
+        self.assertNotEqual(p["candidate"],v.plan(data,{},NOW+86400,True)["candidate"])
+        self.assertIs(v.plan(data,p,NOW,True),p)
+        r=v.finish(p,"test",lambda *_: response(audio=False))
+        self.assertEqual(r["lessons"][-1]["referenceChannel"],r["referenceChannel"])
+        self.assertFalse(r["lessons"][-1]["audio"])
+        self.assertEqual(v.plan(data,{"seen":ids},NOW,True)["candidate"],ID)
+        shorts["references"][0]["url"]="https://invalid.example/shorts/"+ids[0]
+        shorts["references"][1]["channelId"]="impostor"
+        self.assertEqual(v.plan(data,{},NOW,True)["candidate"],ID)
+        self.assertNotIn("candidate",v.plan(data,{},NOW+50*3600,True))
+
     def test_new_or_reused(self):
         data = selection()
         p = v.plan(data, {}, NOW, False)

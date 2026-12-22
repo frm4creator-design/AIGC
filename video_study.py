@@ -11,6 +11,7 @@ MODEL = "gemini-3.1-flash-lite"
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent"
 KEY = re.compile(r"[A-Za-z0-9_-]{11}", re.ASCII)
 MY = dt.timezone(dt.timedelta(hours=8))
+CREATORS = {"kaye.creatives": "UCDHy_qf3CJ8azlfbJKEGIHw", "mshaffuan": "UCmKXvoR95NPQKpyBPsENWRw"}
 FIELDS = {
     "hook": "question challenge unexpected_image result_first conflict demonstration dialogue action",
     "story": "setup attempt obstacle comparison reversal reveal resolution open_loop",
@@ -115,6 +116,22 @@ def decode(result, video, day):
             "audio": "AUDIO" in media and any(b[5] != "unknown" for b in beats), "beats": beats}
 
 
+def creator_choices(shorts, day):
+    """Alternate public creator channels without treating undated uploads as chart hits."""
+    names=list(CREATORS)
+    if dt.date.fromisoformat(day).toordinal()%2:
+        names.reverse()
+    for name in names:
+        rows = [r for r in shorts.get("references", [])[:24] if isinstance(r,dict)
+                and r.get("channel")==name and r.get("channelId")==CREATORS[name]
+                and type(r.get("views")) is int and 0<=r["views"]<10**12]
+        rows.sort(key=lambda r:(r.get("creative") is True,r["views"]),reverse=True)
+        for r in rows:
+            url = r.get("url")
+            if isinstance(url,str):
+                yield {"id":url.rsplit("/",1)[-1], "url":url},name
+
+
 def plan(study, previous, now, enabled):
     day = when(now)
     if previous.get("date") == day and previous.get("attempted"):
@@ -125,18 +142,25 @@ def plan(study, previous, now, enabled):
     report = dict(date=day, attempted=False, status="no_new_short", lessons=lessons,
                   seen=ids, columns=["second", *VOCAB])
     creator = study.get("creator", {})
-    chart = creator.get("shortForm", {}).get("platforms", {}).get("YouTube Shorts", {})
-    if (chart.get("status") != "ok" or not 0 <= now-creator.get("sampledUTC", 0) <= 48*3600
-            or not -3600 <= now-chart.get("chartUTC", 0) <= 4*86400):
+    shorts = creator.get("shortForm", {})
+    chart = shorts.get("platforms", {}).get("YouTube Shorts", {})
+    if not 0 <= now-creator.get("sampledUTC", 0) <= 48*3600:
         report["status"] = "no_fresh_chart"
         return report
-    for pick in chart.get("picks", [])[:2]:
+    choices=list(creator_choices(shorts,day))
+    if chart.get("status")=="ok" and -3600 <= now-chart.get("chartUTC",0) <= 4*86400:
+        choices.extend((p,None) for p in chart.get("picks",[])[:2])
+    elif not choices:
+        report["status"]="no_fresh_chart"
+    for pick,channel in choices:
         vid = pick.get("id")
         if not isinstance(vid, str) or not KEY.fullmatch(vid) or vid in skip:
             continue
         if pick.get("url") != "https://www.youtube.com/shorts/"+vid:
             continue
         report["candidate"] = vid
+        if channel:
+            report["referenceChannel"] = channel
         if enabled:
             report.update(status="reserved", attempted=True)
         else:
@@ -152,6 +176,8 @@ def finish(report, api_key, send=analyze):
     try:
         result = send(video, api_key)
         lesson = decode(result, video, report["date"])
+        if report.get("referenceChannel") in CREATORS:
+            lesson["referenceChannel"]=report["referenceChannel"]
         report["lessons"] = (report["lessons"]+[lesson])[-12:]
         report["seen"] = (report["seen"]+[video])[-60:]
         report["status"] = "video_audio" if lesson["audio"] else "video_only"

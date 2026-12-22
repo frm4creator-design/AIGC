@@ -25,6 +25,11 @@ CHANNELS = {
 }
 CUTS = {"host": [4, 5, 4, 6, 6, 6], "screen": [4, 5, 4, 5, 6, 6],
         "sketch": [3, 4, 5, 5, 6, 4, 4]}
+SHORTS_CREATORS = {
+    "kaye.creatives": "UCDHy_qf3CJ8azlfbJKEGIHw",
+    "mshaffuan": CHANNELS["mshaffuan"][0],
+    "Zach King": CHANNELS["Zach King"][0],
+}
 TOPIC = {
     "ChatGPT": r"chat\s*gpt|gpt[- ]?\d|openai",
     "Gemini": r"gemini|nano banana|notebooklm",
@@ -216,14 +221,16 @@ def short_study(old, now, read):
 
     # Undated channel cards are references only. They never enter a daily chart.
     refs, channels = [], {}
-    for name in ("mshaffuan", "Zach King", "AI實驗室"):
-        channel = CHANNELS[name][0]
+    for name, channel in SHORTS_CREATORS.items():
         try:
             cards = sf.public_listing(read(sf.channel_url(channel, True)), channel, True)
             channels[name] = len(cards)
-            for key, title, views, _ in cards[:4]:
+            # Keep the public channel references separate from dated trending lists.
+            for key, title, views, _ in cards[:8]:
                 refs.append(dict(url="https://www.youtube.com/shorts/" + key, channel=name,
-                                 approximate=True, views=views, titleCue=classify(title, CUES, "unknown")))
+                                 channelId=channel, approximate=True, views=views,
+                                 creative=bool(re.search(r'story|cinema|vfx|illusion|filmmak|short film|plot|transition|behind the scenes|visual effect|sound design|film student',title,re.I)),
+                                 titleCue=classify(title, CUES, "unknown")))
         except Exception:
             channels[name] = None
     return dict(platforms=platforms, references=refs, referenceCounts=channels, samples=samples,
