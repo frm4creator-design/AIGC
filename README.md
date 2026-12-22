@@ -1,19 +1,30 @@
-# AIGC · LAYAR research lab
+# AIGC · Cloud research for LAYAR
 
-AIGC studies public techniques and tests one improvement at a time for [Aidrama](https://github.com/frm4creator-design/Aidrama). A human reviews studio changes before they land.
+[Hourly study](https://github.com/frm4creator-design/AIGC/actions/workflows/cloud.yml) · [Latest evidence](https://github.com/frm4creator-design/AIGC/blob/cloud-notes/study.json) · [Studio builds](https://github.com/frm4creator-design/Aidrama/actions/workflows/aigc.yml) · [Review proposals](https://github.com/frm4creator-design/Aidrama/pulls)
 
-[Daily reports](https://github.com/frm4creator-design/AIGC/actions/workflows/study.yml) · [Studio pull requests](https://github.com/frm4creator-design/Aidrama/pulls) · [Research procedure](CYCLE.md) · [Source list](sources.json)
+AIGC checks public sources, prioritizes problems and tests small changes to [Aidrama](https://github.com/frm4creator-design/Aidrama). Both workflows run on GitHub-hosted Linux runners. They need no Mac session, personal token or paid inference endpoint. A person decides which pull requests to merge.
 
-## What happens automatically
+## Schedule
 
-| When, Malaysia time | Work | Where to look |
-|---|---|---|
-| Daily at 09:17 | Run lab tests, replay the subtitle benchmark, check seven upstream files and search for up to three relevant projects. | Open the latest Actions run and read its summary. |
-| Daily at 10:00 | Study a useful change or an open problem. Compare the latest studio revision with prior decisions and check for new, anonymized feedback. | Local Codex task and dated lab notes. |
-| First available research run each week | Build a single candidate in isolation. Compare the original with the candidate, test it and propose a studio pull request if the evidence supports it. | Aidrama pull requests or the local review queue. |
-| First available run each month | Summarize evidence, failed ideas, improvements accepted and regressions. Prioritize the next experiment. | Monthly lab memo. |
+| Time in Malaysia | Work |
+|---|---|
+| 23 minutes past each hour | Read the [seven watched files](sources.json), compare content fingerprints and publish changed evidence to the separate `cloud-notes` branch. The first run of each UTC day also runs an open-weight model on selected documentation excerpts. |
+| 47 minutes past each hour | Aidrama checks the proposal queue. When eligible, a pinned version of [the AIGC builder](bench.py) uses the study to rank experiments, scores variants and runs the studio suite before opening a PR. |
+| Daily at 09:17 | [Discover new public projects](https://github.com/frm4creator-design/AIGC/actions/workflows/study.yml), run lab tests and replay the Malay caption benchmark. Leads remain unreviewed until added to the watchlist. |
 
-GitHub hosts the read-only daily job. The separate desktop task needs the owner's Mac and app to be running, uses the owner's Codex allowance and can need approval for access. It keeps proposals locally if it cannot publish them. Cloning the repository alone does not install the desktop task. No API key, media purchases or production assets are required for the scanner.
+Schedules are best effort. Check the latest successful run before relying on freshness. [GitHub may delay jobs or pause schedules after 60 days without repository activity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). Each workflow also has a manual Run workflow button.
+
+## How changes reach review
+
+[Qwen2.5-Coder 1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF) runs through [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13597) on the research runner. The downloads are pinned by digest. The model proposes a topic and a brief hypothesis. The text can be wrong. When inference fails, keyword counts rank experiments and the report identifies the fallback. The dated record keeps up to 30 earlier daily hypotheses and links each source to a commit. No model weights are trained.
+
+The builder searches a bounded set of transformations for SRT time fields, subtitle cue numbers, missing edit sources and handset review vocabulary. It selects on development examples and separately checks held-out examples. A change needs a measurable improvement, perfect results on the supplied examples and a passing `bash ci/check.sh`. The current catalog allows one proposal per topic. It stops submitting when exhausted. Add new tested families in the lab and refresh the pinned lab commit in Aidrama to expand coverage.
+
+One cloud proposal can be open at a time. There is a seven-day cooldown and the builder skips previously submitted topics, including declined ones. The write job starts on a clean runner, reconstructs the exact tested files and checks their digest and the studio base commit. Model output, scraped code and private assets never become executable inputs. No automatic approval, merge, generation order or episode publication is configured.
+
+The PR links to the checks performed **before** submission. GitHub can [require a separate approval](https://docs.github.com/en/actions/concepts/security/github_token) to rerun normal PR workflows for a bot-created PR. To pause submissions disable the **AIGC studio proposals** workflow in Aidrama. Disable **Cloud research** and **AIGC daily research** in this repository to pause study and discovery.
+
+The [local research procedure](CYCLE.md) is optional for broader experiments and private feedback. Its inbox is not read from GitHub. Keep production material and secrets out of both repositories.
 
 ## Experiment history
 
