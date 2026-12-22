@@ -2,10 +2,10 @@ name: Cloud research
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '23 1 * * *'
   push:
     branches: [main]
-    paths: [cloud.py, sources.json, study.py, .github/workflows/cloud.yml]
+    paths: [cloud.py, discovery.py, sources.json, study.py, .github/workflows/cloud.yml]
 permissions:
   contents: read
 concurrency:
@@ -22,8 +22,15 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -B -m unittest -v
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: frm4creator-design/Aidrama
+          ref: main
+          persist-credentials: false
+          path: studio
       - id: review
         env:
+          AIGC_STUDIO: studio
           AIGC_GITHUB_TOKEN: ${{ github.token }}
         run: python3 -B cloud.py
   submit-notes:
