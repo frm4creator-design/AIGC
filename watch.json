@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
-  "attempted": false,
-  "status": "no_free_key",
+  "attempted": true,
+  "status": "reserved",
   "lessons": [
     {
       "id": "1LE4Se3nt_Q",
