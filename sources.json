@@ -12,7 +12,12 @@
       "framemd5"
     ],
     "note": "The per-stream passthrough mode preserves incoming frame timing.",
-    "trial": "Test director/frame_audit.py and MY-Studio/screening.py with motion and duplicate frames. Check the optional OpenMontage bridge separately."
+    "trial": "Test director/frame_audit.py and MY-Studio/screening.py with motion and duplicate frames. Check the optional OpenMontage bridge separately.",
+    "experiments": [
+      "clock",
+      "conform",
+      "handles"
+    ]
   },
   {
     "repo": "Breakthrough/PySceneDetect",
@@ -26,7 +31,11 @@
       "min_content_val"
     ],
     "note": "Neighbouring frames provide context for distinguishing cuts from camera movement.",
-    "trial": "Benchmark director/frame_audit.py against labelled pans, flashes and hard cuts. Count false alarms and misses separately."
+    "trial": "Benchmark director/frame_audit.py against labelled pans, flashes and hard cuts. Count false alarms and misses separately.",
+    "experiments": [
+      "conform",
+      "panels"
+    ]
   },
   {
     "repo": "m-bain/whisperX",
@@ -41,7 +50,13 @@
       "overlap"
     ],
     "note": "Word timing and speaker attribution can be reviewed separately. Language coverage and overlapping speech need testing.",
-    "trial": "Compare proposed cues with hand-timed, consented Malay lines. Track median and worst timing error plus changes to names, numbers and negation. Keep the audio local."
+    "trial": "Compare proposed cues with hand-timed, consented Malay lines. Track median and worst timing error plus changes to names, numbers and negation. Keep the audio local.",
+    "experiments": [
+      "clock",
+      "blank",
+      "readthrough",
+      "spots"
+    ]
   },
   {
     "repo": "zenstory-ai/drama-skills",
@@ -56,7 +71,14 @@
       "prop"
     ],
     "note": "Repeat a fixed visual description for a detail that must persist across shots.",
-    "trial": "Compare prompts from director/producer.py on a three-shot phone scene with and without a continuity rule. Count wrong hands, wrong phones and false alarms after a visible handoff."
+    "trial": "Compare prompts from director/producer.py on a three-shot phone scene with and without a continuity rule. Count wrong hands, wrong phones and false alarms after a visible handoff.",
+    "experiments": [
+      "handset",
+      "blocking",
+      "axis",
+      "reference",
+      "firstframe"
+    ]
   },
   {
     "repo": "OpenMontageInc/OpenMontage",
@@ -71,7 +93,13 @@
       "timeline"
     ],
     "note": "A decision log can explain why a mix or edit was chosen.",
-    "trial": "For one synthetic phone call, log the reason for a music dip and blind-test word intelligibility against the original mix. Record loudness and intelligibility separately."
+    "trial": "For one synthetic phone call, log the reason for a music dip and blind-test word intelligibility against the original mix. Record loudness and intelligibility separately.",
+    "experiments": [
+      "source",
+      "duck",
+      "spots",
+      "handles"
+    ]
   },
   {
     "repo": "ArcReel/ArcReel",
@@ -87,7 +115,13 @@
       "道具"
     ],
     "note": "Keep quoted cost and actual usage separate while reusing asset references.",
-    "trial": "Reconcile a synthetic retry, a cancelled job and a reused insert in director/producer.py. Require zero double charges. Never order a generation."
+    "trial": "Reconcile a synthetic retry, a cancelled job and a reused insert in director/producer.py. Require zero double charges. Never order a generation.",
+    "experiments": [
+      "reference",
+      "firstframe",
+      "handles",
+      "panels"
+    ]
   },
   {
     "repo": "jtydhr88/screenwriting-skills",
@@ -102,6 +136,153 @@
       "reversal"
     ],
     "note": "Check what changes for the character during a scene and show the turn through an action.",
-    "trial": "Compare two original cold opens. Ask unbriefed viewers what changed by ten seconds and which clue supports that answer. Track unsupported guesses separately."
+    "trial": "Compare two original cold opens. Ask unbriefed viewers what changed by ten seconds and which clue supports that answer. Track unsupported guesses separately.",
+    "experiments": [
+      "readthrough",
+      "payoff",
+      "reaction",
+      "blocking"
+    ]
+  },
+  {
+    "repo": "spotify/pedalboard",
+    "path": "README.md",
+    "reviewed": "ef2aa99cfd1f3e8fa7b253756036fdbcf229eec6",
+    "license_hint": "GPL-3.0",
+    "topic": "Sound design",
+    "terms": [
+      "Compressor",
+      "Gain",
+      "Limiter",
+      "Reverb"
+    ],
+    "note": "Listen for the return of the music bed between lines. Preserve room tone when the dialogue ends.",
+    "trial": "Measure attenuation on synthetic stems, then check attack, release and overlapping cues.",
+    "experiments": [
+      "duck",
+      "spots"
+    ]
+  },
+  {
+    "repo": "wonderunit/storyboarder",
+    "path": "README.md",
+    "reviewed": "8b81a25c71d5f7ca46e8d5b8e3d4f7b3968f95c2",
+    "license_hint": "Unknown — check upstream terms",
+    "topic": "Storyboard and direction",
+    "terms": [
+      "board",
+      "shot",
+      "onion skin",
+      "playback"
+    ],
+    "note": "Step through adjacent panels and look for a change in screen direction or a jump in framing.",
+    "trial": "Track one actor across a cut, with and without a geography reset. Include a silent insert.",
+    "experiments": [
+      "axis",
+      "panels",
+      "blocking",
+      "reaction"
+    ]
+  },
+  {
+    "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+    "path": "README.md",
+    "reviewed": "8d601ce3c8591942306ffb65d46acddec9c6fb7b",
+    "license_hint": "Apache-2.0",
+    "topic": "Editorial timeline",
+    "terms": [
+      "cut",
+      "order",
+      "length",
+      "media"
+    ],
+    "note": "A clip can appear in separate parts of an edit. Record both the source range and where it lands.",
+    "trial": "Reuse one source after a cutaway and compare its next in-point with the cumulative duration.",
+    "experiments": [
+      "conform",
+      "source",
+      "handles"
+    ]
+  },
+  {
+    "repo": "huggingface/diffusers",
+    "path": "docs/source/en/api/pipelines/wan.md",
+    "reviewed": "64e6f041ea6a5927fe0ad9655cdbd189585af8c8",
+    "license_hint": "Apache-2.0",
+    "topic": "Camera and image conditioning",
+    "terms": [
+      "camera",
+      "prompt",
+      "image",
+      "frame"
+    ],
+    "note": "Separate the initial composition from what changes during the clip.",
+    "trial": "Compare two shot orders with unique opening marks. Check prompt and reference order without a generation call.",
+    "experiments": [
+      "firstframe",
+      "reference",
+      "blocking",
+      "panels"
+    ]
+  },
+  {
+    "repo": "Wan-Video/Wan2.1",
+    "path": "README.md",
+    "reviewed": "9737cba9c1c3c4d04b33fcad41c111989865d315",
+    "license_hint": "Apache-2.0",
+    "topic": "Video generation planning",
+    "terms": [
+      "image-to-video",
+      "first-last",
+      "prompt",
+      "frame"
+    ],
+    "note": "Initial and final image constraints can reveal a later story beat too early.",
+    "trial": "Switch the lead reference and make sure later still descriptions do not enter the opening image.",
+    "experiments": [
+      "firstframe",
+      "reference",
+      "handles",
+      "reaction"
+    ]
+  },
+  {
+    "repo": "nyousefi/Fountain",
+    "path": "README.markdown",
+    "reviewed": "c09b65e9d4bf6cb1c672501f793b9b3f2becd452",
+    "license_hint": "MIT",
+    "topic": "Screenplay format",
+    "terms": [
+      "screenplay",
+      "character",
+      "dialogue",
+      "script"
+    ],
+    "note": "Table reads need an actor, the cue they hear and the action preceding their line.",
+    "trial": "Change an on-camera line to a device cue and check its actor attribution and reading window.",
+    "experiments": [
+      "readthrough",
+      "payoff",
+      "reaction"
+    ]
+  },
+  {
+    "repo": "librosa/librosa",
+    "path": "librosa/onset.py",
+    "reviewed": "052e15f59e858bc32effb31323284a73314eb0c3",
+    "license_hint": "ISC",
+    "topic": "Sound event timing",
+    "terms": [
+      "onset",
+      "backtrack",
+      "time"
+    ],
+    "note": "A visual cut and a sound onset can differ. Keep dialogue boundaries separate from picture timing.",
+    "trial": "Offset a speech cue inside the shot and compare the planned duck with a synthetic envelope.",
+    "experiments": [
+      "spots",
+      "duck",
+      "clock"
+    ]
   }
 ]

@@ -1,5 +1,6 @@
 """Synthesize bounded review changes. Only the read-only test runner imports studio code."""
 import argparse
+import craft
 import datetime as dt
 import hashlib
 import json
@@ -13,18 +14,21 @@ from urllib.request import urlopen
 LAB = "frm4creator-design/AIGC"
 STUDIO = "frm4creator-design/Aidrama"
 TASKS = {
+    **craft.TITLES,
     "clock": "Reject impossible SRT minute and second fields",
     "source": "Reject missing and whitespace-only edit sources",
     "handset": "Recognize additional phone terms in handset review",
     "blank": "Flag malformed subtitle cue numbers",
 }
 PHONE_WORDS = ("handphone", "smartfon", "cellphone", "iphone")
-TARGETS = {"handset": "director/dialogue_review.py"}
+TARGETS = {**dict.fromkeys(craft.TITLES, "director/producer.py"), "handset": "director/dialogue_review.py"}
 PREFIX = "aigc/cloud-"
 REVIEW = "director/review_cut.py"
 
 
 def recipe(topic, index):
+    if topic in craft.TITLES:
+        return craft.recipe(topic, index)
     if topic == "source":
         return ("if not r.get('source'):", [
             "if not str(r.get('source', '')).strip():",
@@ -46,11 +50,15 @@ def recipe(topic, index):
 
 
 def variants(topic):
+    if topic in craft.TITLES:
+        return range(2)
     return {"source": range(2), "clock": range(3), "blank": range(2),
             "handset": range(1, 16)}[topic]
 
 
 def examples(topic):
+    if topic in craft.TITLES:
+        return craft.examples(topic)
     if topic == "source":
         return ([("demo", False), (" ", True), (None, True), ("", True)],
                 [("  demo.mov ", False), ("\t", True), ("\u3000", True), ("棚内 01", False)])
@@ -70,6 +78,8 @@ def examples(topic):
 def harness(topic, samples):
     start = '"""Synthetic review cases. No production assets or network."""\nimport unittest\n'
     start += "\n\nclass ReviewCases(unittest.TestCase):\n    def test_" + topic + "(self):\n"
+    if topic in craft.TITLES:
+        return start + craft.harness(topic, samples)
     start += "        cases = " + repr(samples) + "\n"
     if topic == "source":
         return start + """        from review_cut import check_edits
@@ -146,9 +156,11 @@ print(len(result.failures))
     return len(cases) - int(result.stdout.strip())
 
 
-def select(root, topic):
+def select(root, topic, seed=0):
     train, holdout = examples(topic)
     target = root / paths(topic)[0]
+    if not target.is_file() or target.is_symlink() or target.parent.is_symlink():
+        return None
     before = target.read_text(encoding="utf-8")
     best = None
     for i in variants(topic):
@@ -174,13 +186,16 @@ def select(root, topic):
     files = generate(root, topic, best[1])
     try:
         target.write_text(files[paths(topic)[0]], encoding="utf-8")
+        probes = craft.probes(topic, seed)
+        if score(root, topic, probes) != len(probes):
+            raise RuntimeError(f"New examples failed for {topic}, seed {seed}")
         if score(root, topic, holdout) != len(holdout):
             return None
     finally:
         target.write_text(before, encoding="utf-8")
     apply(root, files)
     return dict(topic=topic, index=best[1], passed=old_score, total=len(train)+len(holdout),
-                digest=fingerprint(files))
+                digest=fingerprint(files), seed=seed)
 
 
 def gh(*args):
@@ -206,12 +221,20 @@ def eligible(items, now):
 
 def priorities(note, now):
     age = now.date() - dt.date.fromisoformat(note["day"])
-    if note["schema"] != 1 or not 0 <= age.days <= 2 or len(note["sources"]) < 4:
+    if note["schema"] != 1 or note.get("catalog") != 2 or not 0 <= age.days <= 2 or len(note["sources"]) < 4:
         raise ValueError("Research missing or stale")
     focus = note["plan"]["focus"]
     if focus not in TASKS:
         raise ValueError("No approved study domain")
-    return sorted(TASKS, key=lambda t: (t != focus, -int(note["signals"][t])))
+    supported = [t for t in TASKS if int(note["signals"][t]) > 0]
+    if focus not in supported:
+        raise ValueError("Unsupported focus")
+    leads = {p.get("focus") for p in note.get("departments", {}).values()}
+    order = list(craft.STAGES)
+    start = order.index(craft.STAGE[focus])
+    return sorted(supported, key=lambda t: (
+        t != focus, t not in leads, (order.index(craft.STAGE[t]) - start) % len(order),
+        -int(note["signals"][t])))
 
 
 def emit(message):
@@ -228,11 +251,12 @@ def prepare(root, now):
         return
     url = f"https://raw.githubusercontent.com/{LAB}/cloud-notes/study.json"
     with urlopen(url, timeout=30) as f:
-        data = json.loads(f.read(50000))
+        data = json.loads(f.read(100000))
     for topic in priorities(data, now):
         if topic not in available:
             continue
-        candidate = select(root, topic)
+        seed = int(hashlib.sha256(json.dumps(data["sources"], sort_keys=True).encode()).hexdigest()[:12], 16)
+        candidate = select(root, topic, seed)
         if candidate:
             candidate["day"] = data["day"]
             emit(f"**{TASKS[topic]}** · {candidate['passed']}/{candidate['total']} before, all passed after.")
@@ -259,6 +283,8 @@ def submit(root, now):
     date = dt.date.fromisoformat(data["day"])
     if not 0 <= count < total:
         raise RuntimeError("No verified improvement")
+    seed = int(data["seed"])
+    extra = len(craft.probes(topic, seed))
     branch = PREFIX + topic
     apply(root, files)
     def git(*args):
@@ -272,8 +298,8 @@ def submit(root, now):
     git("push", "origin", "HEAD:refs/heads/" + branch)
     run = f"https://github.com/{STUDIO}/actions/runs/{int(os.environ['GITHUB_RUN_ID'])}"
     body = (f"From the [AIGC study](https://github.com/{LAB}/blob/cloud-notes/study.json) on {date}. "
-            f"On synthetic {topic} cases the baseline passed {count}/{total} and the candidate passed "
-            f"{total}/{total}. [Full candidate checks]({run}) passed before submission. "
+            f"**{craft.STAGE[topic]}**. On synthetic {topic} cases the baseline passed {count}/{total} and the candidate passed "
+            f"{total}/{total}, plus {extra} additional probes with seed {seed}. [Full candidate checks]({run}) passed before submission. "
             "The experiment searches a bounded set of source edits. No generated code from external "
             "documentation or model text is executed. Please review real-world edge cases before merging.")
     link = gh("pr", "create", "--repo", STUDIO, "--base", "main", "--head", branch,

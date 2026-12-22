@@ -16,7 +16,10 @@ PROJECT = "frm4creator-design/Aidrama"
 REPO = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*")
 REV = re.compile(r"[0-9a-f]{40}")
 LIMIT = 1_000_000
-QUERIES = ("storyboard continuity", "video editing", "short drama", "subtitle alignment", "scene detection", "screenwriting", "audio dialogue")
+QUERIES = ("screenwriting dialogue", "cinematography camera blocking", "storyboard continuity",
+           "image to video generation", "video editing", "audio mixing",
+           "short drama screenplay", "shot composition", "animatic storyboard",
+           "video diffusion", "subtitle alignment", "sound design")
 
 
 class DirectOnly(HTTPRedirectHandler):
