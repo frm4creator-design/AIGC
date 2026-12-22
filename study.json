@@ -1,57 +1,221 @@
 {
+  "catalog": 2,
   "day": "2026-12-22",
+  "departments": {
+    "AI video generation": {
+      "focus": "firstframe",
+      "idea": "Anchor the opening still to the first shot in each job",
+      "method": "Qwen2.5-Coder-1.5B"
+    },
+    "Directing": {
+      "focus": "blocking",
+      "idea": "The test should involve creating a short drama production tool that can carry blocking and eyeline marks into the correct, in",
+      "method": "Qwen2.5-Coder-1.5B"
+    },
+    "Editing": {
+      "focus": "conform",
+      "idea": "Map edit decisions back to source time across reused jobs",
+      "method": "Qwen2.5-Coder-1.5B"
+    },
+    "Scriptwriting": {
+      "focus": "payoff",
+      "idea": "Malay subtitles print result segments before alignment model a, metadata load align model language code result language, and,",
+      "method": "Qwen2.5-Coder-1.5B"
+    },
+    "Sound design": {
+      "focus": "spots",
+      "idea": "Separate dialogue, effects and ambience in the spotting sheet",
+      "method": "Qwen2.5-Coder-1.5B"
+    },
+    "Storyboarding": {
+      "focus": "panels",
+      "idea": "Compile timed storyboard panels with framing and reference titles",
+      "method": "Qwen2.5-Coder-1.5B"
+    }
+  },
   "history": [],
   "plan": {
-    "focus": "clock",
-    "idea": "test idea. The video editing tool has a clock that is invalid, causing the subtitles to be displayed incorrectly. An edge case is,",
+    "focus": "conform",
+    "idea": "Map edit decisions back to source time across reused jobs",
     "method": "Qwen2.5-Coder-1.5B"
   },
   "schema": 1,
   "signals": {
+    "axis": 10,
     "blank": 5,
-    "clock": 6,
-    "handset": 12,
-    "source": 4
+    "blocking": 20,
+    "clock": 13,
+    "conform": 13,
+    "duck": 15,
+    "firstframe": 19,
+    "handles": 22,
+    "handset": 5,
+    "panels": 19,
+    "payoff": 10,
+    "reaction": 20,
+    "readthrough": 15,
+    "reference": 19,
+    "source": 10,
+    "spots": 20
   },
   "sources": {
+    "AcademySoftwareFoundation/OpenTimelineIO": {
+      "content": "fc636466b740c636d6ceb488e00d2b5a95f8fdb5c46de142b2a227fda928aeca",
+      "experiments": [
+        "conform",
+        "source",
+        "handles"
+      ],
+      "hits": 6,
+      "path": "README.md",
+      "rev": "8d601ce3c8591942306ffb65d46acddec9c6fb7b"
+    },
     "ArcReel/ArcReel": {
       "content": "be43864366d5cddd3ede0e0751b801c8c6a479fe11ecb6de2784d470a058e981",
+      "experiments": [
+        "reference",
+        "firstframe",
+        "handles",
+        "panels"
+      ],
       "hits": 4,
       "path": "README.md",
       "rev": "2dd9c64fec35c81083467e9e448cc32aa447b255"
     },
     "Breakthrough/PySceneDetect": {
       "content": "78471a94e4cc4390060e18ecf3a8f0c640803e3c80952415494330a63dcdf8d2",
+      "experiments": [
+        "conform",
+        "panels"
+      ],
       "hits": 22,
       "path": "scenedetect/detectors/adaptive_detector.py",
       "rev": "0cf0f111081f9058404db359590bb40f1a1cd79b"
     },
     "FFmpeg/FFmpeg": {
       "content": "ac101cec38d8d561dc3af56aa482e3de7c3e8d86ca8f282b5b2e5554e06e86d1",
+      "experiments": [
+        "clock",
+        "conform",
+        "handles"
+      ],
       "hits": 3,
       "path": "doc/ffmpeg.texi",
       "rev": "e33b59575e3da3b128f48198b67694e168a951d1"
     },
     "OpenMontageInc/OpenMontage": {
       "content": "d43c81529e823e8ec8e355754a92052333cb950698d558b7bc3f6f78d63bc6ee",
+      "experiments": [
+        "source",
+        "duck",
+        "spots",
+        "handles"
+      ],
       "hits": 9,
       "path": "README.md",
       "rev": "4daa0566053be270ee6109dee0b0c940bcce7301"
     },
+    "Wan-Video/Wan2.1": {
+      "content": "3bdaca69aa116222a49859dc21d4a735b60a580af7e1b81531085c87227e4486",
+      "experiments": [
+        "firstframe",
+        "reference",
+        "handles",
+        "reaction"
+      ],
+      "hits": 88,
+      "path": "README.md",
+      "rev": "9737cba9c1c3c4d04b33fcad41c111989865d315"
+    },
+    "huggingface/diffusers": {
+      "content": "b2c69ea437632063a4ddaa4af4e70eaa5e1b43e611ba8a989d6e76768397b89e",
+      "experiments": [
+        "firstframe",
+        "reference",
+        "blocking",
+        "panels"
+      ],
+      "hits": 113,
+      "path": "docs/source/en/api/pipelines/wan.md",
+      "rev": "64e6f041ea6a5927fe0ad9655cdbd189585af8c8"
+    },
     "jtydhr88/screenwriting-skills": {
       "content": "6ab5b529c4ed29a0f196489948b5b36c482fc9d2dc38865f27b09a025aed53c3",
+      "experiments": [
+        "readthrough",
+        "payoff",
+        "reaction",
+        "blocking"
+      ],
       "hits": 11,
       "path": "README.md",
       "rev": "81110874ee98d4415f86efb8310e06b0e778e2d9"
     },
+    "librosa/librosa": {
+      "content": "684a6b39a80689fc06d394b4a3ab5335a43e9a4b04532f26279f786d3eab27ee",
+      "experiments": [
+        "spots",
+        "duck",
+        "clock"
+      ],
+      "hits": 156,
+      "path": "librosa/onset.py",
+      "rev": "052e15f59e858bc32effb31323284a73314eb0c3"
+    },
     "m-bain/whisperX": {
       "content": "cd84507e53e25c5acedd228c8c32856897f22d6fe3499aec33c200ba79a456f5",
+      "experiments": [
+        "clock",
+        "blank",
+        "readthrough",
+        "spots"
+      ],
       "hits": 29,
       "path": "README.md",
       "rev": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365"
     },
+    "nyousefi/Fountain": {
+      "content": "2fd0e9a7c55562a9a5834c4a417fd8613f799ffe571008a51a526bc18bbe31cb",
+      "experiments": [
+        "readthrough",
+        "payoff",
+        "reaction"
+      ],
+      "hits": 11,
+      "path": "README.markdown",
+      "rev": "c09b65e9d4bf6cb1c672501f793b9b3f2becd452"
+    },
+    "spotify/pedalboard": {
+      "content": "3035badeae94c9c26227bbbba0431befa750799ebcd879c9cf848be0fae62b36",
+      "experiments": [
+        "duck",
+        "spots"
+      ],
+      "hits": 28,
+      "path": "README.md",
+      "rev": "ef2aa99cfd1f3e8fa7b253756036fdbcf229eec6"
+    },
+    "wonderunit/storyboarder": {
+      "content": "d893f557d53aa93d78c140f8ff92c5d29fb2f3efb4ddb71593517996dad401d0",
+      "experiments": [
+        "axis",
+        "panels",
+        "blocking",
+        "reaction"
+      ],
+      "hits": 16,
+      "path": "README.md",
+      "rev": "8b81a25c71d5f7ca46e8d5b8e3d4f7b3968f95c2"
+    },
     "zenstory-ai/drama-skills": {
       "content": "9ef85c3211bc09400874a4dbad372556118fa3f577d58e40d9bd4de355b5488e",
+      "experiments": [
+        "handset",
+        "blocking",
+        "axis",
+        "reference",
+        "firstframe"
+      ],
       "hits": 25,
       "path": "README_EN.md",
       "rev": "14bc7302948990ceb1fcde4f7ae6b7c9cee6d9fa"
