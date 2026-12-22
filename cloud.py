@@ -219,6 +219,21 @@ def main():
                           else f"[{row['channel']}]({row['url']})")
                 print(f"- {source} · {row['subject']} · "
                       f"{row['views']} views · {metric} {row[metric]}", file=f)
+            short = signals.get("shortForm", {})
+            print("\n### Short-form charts\n", file=f)
+            for platform, info in short.get("platforms", {}).items():
+                print(f"- [{platform}]({info['source']}) · {info['status']} · "
+                      f"{info['sampled']} clips from {info.get('creators', 0)} creators", file=f)
+                for pick in info["picks"]:
+                    prefix = "~" if pick.get("approximate") else ""
+                    print(f"  - [Rank {pick['position']}]({pick['url']}) · {prefix}{pick['views']:,} views"
+                          f" · {pick['subject']} · title cue {pick['titleCue']}", file=f)
+            print("\nCounts come from public charts. Title cues are hypotheses. "
+                  "Undated channel Shorts stay outside the rankings.\n", file=f)
+            for name, status in signals.get("youtube", {}).items():
+                cards = short.get("referenceCounts", {}).get(name)
+                extra = f" · {cards} Shorts references" if cards else ""
+                print(f"- {name} · {status}{extra}", file=f)
         if "discovery" in data:
             print("\n" + discovery.summary(data["discovery"]), file=f)
         print("\n## Watched documents\n", file=f)

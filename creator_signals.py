@@ -9,6 +9,8 @@ import subprocess as sp
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
+import shortform as sf
+
 # Keep channels separate. A story reference need not be a tool review.
 CHANNELS = {
     "mshaffuan": ("UCmKXvoR95NPQKpyBPsENWRw", "story"),
@@ -36,7 +38,14 @@ CUES = {
     "comparison": r"\bvs\b|compar|versus|對比|对比|比較|比较",
     "test": r"test|tried|review|實測|实测|測試|测试",
     "tutorial": r"how to|tutorial|guide|怎[么麼]|教程|教学|教學",
+    "beforeAfter": r"before .{0,8}after|之前.{0,12}之後|前后对比",
+    "challenge": r"challenge|can .{0,45}\?|挑战|挑戰",
+    "story": r"\bpov\b|story|storytime|what if|如果|故事",
     "question": r"[？?]",
+    "reveal": r"wait for|plot twist|reveal|unexpected|竟然|结局|揭晓|想不到",
+    "instructions": r"\bprompt\b|step.by.step|教你|提示词|提示詞",
+    "mistake": r"mistake|fail|don.t|wrong|翻车|别再|不要",
+    "demonstration": r"made with|created (?:using|with)|behind the scenes|制作过程|幕後|幕后",
     "list": r"^\s*\d{1,2}\s",
 }
 
@@ -131,9 +140,100 @@ def discussion(raw, now):
     return sorted(hits, key=lambda x: -x["points"])[:2]
 
 
-def collect(old, now, get=fetch):
+def yt_listing(name, read, now, previous):
+    channel, kind = CHANNELS[name]
+    page = read(sf.channel_url(channel))
+    rows = []
+    for key, title, views, seconds in sf.public_listing(page, channel):
+        if 0 < seconds <= 30*sf.DAY:
+            row = dict(id=key, channel=name, kind=kind, approximate=True, source="public uploads",
+                       subject=classify(title, TOPIC, kind), titleCue=classify(title, CUES, "unknown"))
+            observe(row, now, previous, now-seconds, views)
+            rows.append(row)
+    return rows
+
+
+def short_study(old, now, read):
+    """Rank discoveries within each chart and keep a bounded comparison window."""
     day = dt.datetime.fromtimestamp(now, dt.timezone.utc).date().isoformat()
-    if old.get("date") == day and old.get("samples"):
+    history = [v for v in old.get("rotation", []) if v[0] != day][-6:]
+    seen = {key for _, keys in history for key in keys}
+    samples, new_keys, platforms = {}, [], {}
+    prior = old.get("samples", {})
+
+    def load(plat):
+        try:
+            return sf.chart(plat, read(sf.CHARTS[plat]), now)
+        except Exception:
+            return None, []
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        charts = dict(zip(sf.CHARTS, pool.map(load, sf.CHARTS)))
+    for platform, (stamp, rows) in charts.items():
+        report = dict(source=sf.CHARTS[platform], chartUTC=stamp, sampled=len(rows), picks=[])
+        platforms[platform] = report
+        if not rows:
+            report["status"] = "no usable posts" if stamp else "unavailable or stale"
+            continue
+        report["status"] = "ok"
+        creators, cues, topics = set(), {}, {}
+        for row in rows:
+            title = row.pop("_title")
+            cue = classify(title, CUES, "unknown")
+            subject = classify(title, TOPIC, "other")
+            topics[subject] = topics.get(subject, 0)+1
+            author = row["_author"]
+            creators.add(author)
+            if cue != "unknown":
+                cues.setdefault(cue, set()).add(author)
+            key = platform + "/" + row["id"]
+            samples[key] = [stamp, row["views"]]
+            row.update(subject=subject, titleCue=cue, _key=key)
+            if key in prior:
+                then, views = prior[key]
+                if 3600 <= stamp-then <= 3*sf.DAY and row["views"] >= views:
+                    row.update(gainedPerHour=round((row["views"]-views)*3600/(stamp-then), 2),
+                               gain=row["views"]-views, hours=round((stamp-then)/3600, 2))
+            row["metric"] = ("gainedPerHour" if "gain" in row else
+                             "chartPerHour" if "chartPerHour" in row else "position")
+        report.update(creators=len(creators), subjects=topics,
+                      cueCreators={k: len(v) for k, v in cues.items()})
+
+        def rank(row):
+            recent = now-row["published"] <= 7*sf.DAY
+            return (row["_key"] not in seen, recent, row.get("gainedPerHour", 0) > 0,
+                    row.get("gainedPerHour", 0), -row["position"])
+
+        used = set()
+        for row in sorted(rows, key=rank, reverse=True):
+            if row["_author"] in used:
+                continue
+            used.add(row["_author"])
+            new_keys.append(row["_key"])
+            report["picks"].append({k: v for k, v in row.items() if not k.startswith("_")})
+            if len(used) == 2:
+                break
+
+    # Undated channel cards are references only. They never enter a daily chart.
+    refs, channels = [], {}
+    for name in ("mshaffuan", "Zach King", "AI實驗室"):
+        channel = CHANNELS[name][0]
+        try:
+            cards = sf.public_listing(read(sf.channel_url(channel, True)), channel, True)
+            channels[name] = len(cards)
+            for key, title, views, _ in cards[:4]:
+                refs.append(dict(url="https://www.youtube.com/shorts/" + key, channel=name,
+                                 approximate=True, views=views, titleCue=classify(title, CUES, "unknown")))
+        except Exception:
+            channels[name] = None
+    return dict(platforms=platforms, references=refs, referenceCounts=channels, samples=samples,
+                rotation=history+[[day, new_keys]])
+
+
+def collect(old, now, get=fetch, read=None):
+    day = dt.datetime.fromtimestamp(now, dt.timezone.utc).date().isoformat()
+    if (old.get("date") == day and old.get("collector") == 2 and
+            (old.get("samples") or old.get("shortForm", {}).get("samples"))):
         return old
     prev = old.get("samples", {})
     urls = {k: "https://www.youtube.com/feeds/videos.xml?channel_id=" + v[0] for k, v in CHANNELS.items()}
@@ -146,18 +246,50 @@ def collect(old, now, get=fetch):
         urls[topic] = ("https://sepiasearch.org/api/v1/search/videos?search=" + query +
                        "&nsfw=false&sort=-views&count=12&startDate=" + since + "T00%3A00%3A00.000Z")
 
+    # One RSS probe avoids retrying a known outage on every watched channel.
+    probe = "Zach King"
+    try:
+        first = videos(probe, get(urls[probe]), now, prev)
+    except Exception:
+        first = None
+    status = {}
+
     def sample(name):
+        if name in CHANNELS:
+            status[name] = "unavailable"
+            try:
+                rows = first if name == probe else (
+                    videos(name, get(urls[name]), now, prev) if first is not None or read is None else None)
+                if rows is not None:
+                    status[name] = "RSS" if rows else "RSS empty"
+                    if rows or read is None:
+                        return rows
+            except Exception:
+                pass
+            if read is not None:
+                try:
+                    rows = yt_listing(name, read, now, prev)
+                    status[name] = "public uploads" if rows else "no recent uploads parsed"
+                    return rows
+                except Exception:
+                    pass
+            return None
         try:
             raw = get(urls[name])
             if name in searches:
                 return peer_videos(raw, now, prev, name)
-            return discussion(raw, now) if name == "discussion" else videos(name, raw, now, prev)
+            return discussion(raw, now)
         except Exception:
-            # Network, private channels, missing metrics and schema changes are independent.
             return None
 
     with ThreadPoolExecutor(max_workers=3) as pool:
         feeds = dict(zip(urls, pool.map(sample, urls)))
+    details = {}
+    if read is not None:
+        try:
+            details = short_study(old.get("shortForm", {}), now, read)
+        except Exception as exc:
+            print("::warning::Short-form report unavailable. " + type(exc).__name__)
     failed = [k for k, v in feeds.items() if v is None]
     threads = feeds.pop("discussion") or []
     samples, candidates = {}, []
@@ -192,7 +324,8 @@ def collect(old, now, get=fetch):
         choices = [r for r in rows if all(r["id"] != s["id"] for s in selected)]
         if choices:
             selected.append(max(choices, key=rank))
-    return dict(date=day, sampledUTC=now, unavailable=failed, videos=selected,
+    return dict(date=day, collector=2, sampledUTC=now, unavailable=failed, videos=selected,
+                youtube={name: status[name] for name in CHANNELS}, shortForm=details,
                 discussion=threads, rotation=recent+[[day, [r["id"] for r in selected]]],
                 samples=samples)
 
@@ -221,7 +354,7 @@ for durations in json.load(sys.stdin).values():
 
 def update(data, old, studio, now):
     try:
-        result = collect(old.get("creator", {}), now)
+        result = collect(old.get("creator", {}), now, read=sf.read_page)
         try:
             result["aidramaCuts"] = checked_cuts(studio)
         except (OSError, sp.SubprocessError):
