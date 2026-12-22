@@ -3,40 +3,47 @@
   "day": "2026-12-22",
   "departments": {
     "AI video generation": {
-      "focus": "firstframe",
-      "idea": "Anchor the opening still to the first shot in each job",
+      "example": 0,
+      "focus": "reference",
+      "idea": "Bind every video beat to its ordered image reference. For unchanged plan, include “Match reference image 1.”.",
       "method": "Qwen2.5-Coder-1.5B"
     },
     "Directing": {
-      "focus": "blocking",
-      "idea": "The test should involve creating a short drama production tool that can carry blocking and eyeline marks into the correct, in",
+      "example": 0,
+      "focus": "reaction",
+      "idea": "Budget time for performance outside lip sync. For unchanged plan, include “S01 · 非对嘴 5.00s”.",
       "method": "Qwen2.5-Coder-1.5B"
     },
     "Editing": {
-      "focus": "conform",
-      "idea": "Map edit decisions back to source time across reused jobs",
+      "example": 0,
+      "focus": "source",
+      "idea": "Reject missing and whitespace-only edit sources. Given 'demo', accept this input.",
       "method": "Qwen2.5-Coder-1.5B"
     },
     "Scriptwriting": {
+      "example": 0,
       "focus": "payoff",
-      "idea": "Malay subtitles print result segments before alignment model a, metadata load align model language code result language, and,",
+      "idea": "Trace script setups to their payoffs in viewing order. For {\"S01\": {\"plant\": \"ring\"}, \"S02\": {\"paysOff\": \"ring\"}}, include “回收 ring · S01 → S02”.",
       "method": "Qwen2.5-Coder-1.5B"
     },
     "Sound design": {
-      "focus": "spots",
-      "idea": "Separate dialogue, effects and ambience in the spotting sheet",
+      "example": 0,
+      "focus": "duck",
+      "idea": "Coalesce music duck windows around timed dialogue. For unchanged plan, include “BGM ↓ 0.00–22.75s”.",
       "method": "Qwen2.5-Coder-1.5B"
     },
     "Storyboarding": {
-      "focus": "panels",
-      "idea": "Compile timed storyboard panels with framing and reference titles",
+      "example": 1,
+      "focus": "axis",
+      "idea": "Review screen direction reversals across related panels. For {\"S01\": {\"axisSubject\": \"runner\", \"screenDirection\": \"left\"}, \"S02\": {\"axisSubject\": \"runner\", \"screenDirection\": \"right\", \"resetAxis\": true}}, omit “复核轴线”.",
       "method": "Qwen2.5-Coder-1.5B"
     }
   },
   "history": [],
   "plan": {
-    "focus": "conform",
-    "idea": "Map edit decisions back to source time across reused jobs",
+    "example": 0,
+    "focus": "source",
+    "idea": "Reject missing and whitespace-only edit sources. Given 'demo', accept this input.",
     "method": "Qwen2.5-Coder-1.5B"
   },
   "schema": 1,
