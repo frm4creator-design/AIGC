@@ -1,6 +1,7 @@
 """Synthesize bounded review changes. Only the read-only test runner imports studio code."""
 import argparse
 import craft
+import discovery
 import datetime as dt
 import hashlib
 import json
@@ -141,9 +142,9 @@ def apply(root, files):
         (root / name).write_text(text, encoding="utf-8")
 
 
-def score(root, topic, cases):
+def score(root, topic, cases, idea=None):
     # Called only on a disposable, read-only-token job. Count actual assertion failures.
-    runner = harness(topic, cases) + """
+    runner = (idea.harness(cases) if idea else harness(topic, cases)) + """
 suite = unittest.defaultTestLoader.loadTestsFromTestCase(ReviewCases)
 result = unittest.TestResult()
 suite.run(result)
@@ -152,28 +153,32 @@ if result.errors or result.skipped or result.testsRun != 1:
 print(len(result.failures))
 """
     result = sp.run([sys.executable, "-B", "-c", runner], cwd=root / "director",
+                    env={"PATH": os.environ["PATH"], "PYTHONUTF8": "1"},
                     capture_output=True, text=True, timeout=30, check=True)
     return len(cases) - int(result.stdout.strip())
 
 
-def select(root, topic, seed=0):
-    train, holdout = examples(topic)
-    target = root / paths(topic)[0]
+def select(root, topic, seed=0, idea=None):
+    if idea is not None and topic != idea.key:
+        raise ValueError("Mismatched discovery")
+    train, holdout = idea.cases() if idea else examples(topic)
+    target_name = discovery.TARGET if idea else paths(topic)[0]
+    target = root / target_name
     if not target.is_file() or target.is_symlink() or target.parent.is_symlink():
         return None
     before = target.read_text(encoding="utf-8")
     best = None
-    for i in variants(topic):
+    for i in (range(2) if idea else variants(topic)):
         try:
-            files = generate(root, topic, i)
+            files = idea.generate(root, i) if idea else generate(root, topic, i)
         except ValueError:
             continue
         if best is None:
-            base = score(root, topic, train)
+            base = score(root, topic, train, idea)
             best = (base, None)
         try:
-            target.write_text(files[paths(topic)[0]], encoding="utf-8")
-            gain = score(root, topic, train)
+            target.write_text(files[target_name], encoding="utf-8")
+            gain = score(root, topic, train, idea)
         finally:
             target.write_text(before, encoding="utf-8")
         if gain > best[0]:
@@ -182,14 +187,14 @@ def select(root, topic, seed=0):
             break
     if not best or best[1] is None or best[0] != len(train):
         return None
-    old_score = base + score(root, topic, holdout)
-    files = generate(root, topic, best[1])
+    old_score = base + score(root, topic, holdout, idea)
+    files = idea.generate(root, best[1]) if idea else generate(root, topic, best[1])
     try:
-        target.write_text(files[paths(topic)[0]], encoding="utf-8")
-        probes = craft.probes(topic, seed)
-        if score(root, topic, probes) != len(probes):
+        target.write_text(files[target_name], encoding="utf-8")
+        probes = idea.cases(seed) if idea else craft.probes(topic, seed)
+        if score(root, topic, probes, idea) != len(probes):
             raise RuntimeError(f"New examples failed for {topic}, seed {seed}")
-        if score(root, topic, holdout) != len(holdout):
+        if score(root, topic, holdout, idea) != len(holdout):
             return None
     finally:
         target.write_text(before, encoding="utf-8")
@@ -204,10 +209,10 @@ def gh(*args):
 
 def history():
     return json.loads(gh("pr", "list", "--repo", STUDIO, "--state", "all", "--limit", "300",
-                         "--json", "headRefName,state,createdAt,number"))
+                         "--json", "headRefName,state,createdAt,number,title"))
 
 
-def eligible(items, now):
+def eligible(items, now, extra=()):
     seen = set()
     for pr in items:
         name = pr["headRefName"]
@@ -216,7 +221,7 @@ def eligible(items, now):
             if pr["state"] == "OPEN" or age < dt.timedelta(days=7):
                 return set()
             seen.add(name[len(PREFIX):])
-    return set(TASKS) - seen
+    return (set(TASKS) | set(extra)) - seen
 
 
 def priorities(note, now):
@@ -244,22 +249,36 @@ def emit(message):
             print(message + "\n", file=f)
 
 
-def prepare(root, now):
-    available = eligible(history(), now)
-    if not available:
-        emit("No submission due. An earlier review is open, the weekly limit applies or all topics were tried.")
-        return
+def latest():
     url = f"https://raw.githubusercontent.com/{LAB}/cloud-notes/study.json"
     with urlopen(url, timeout=30) as f:
-        data = json.loads(f.read(100000))
-    for topic in priorities(data, now):
+        return json.loads(f.read(250000))
+
+
+def prepare(root, now):
+    items = history()
+    if not eligible(items, now, ["_check_queue"]):
+        emit("No submission due. An earlier review is open or the weekly limit applies.")
+        return
+    data = latest()
+    base = priorities(data, now)
+    pool = discovery.qualified(root, data)
+    available = eligible(items, now, pool)
+    ranked = discovery.feedback(pool, items, PREFIX)
+    last = max((p for p in items if p["headRefName"].startswith(PREFIX)),
+               key=lambda p: p["createdAt"], default={}).get("headRefName", "")
+    # Alternate when both queues have work. A declined topic is never retried under a new name.
+    order = base + ranked if last.startswith(PREFIX + "auto_") else ranked + base
+    for topic in order:
         if topic not in available:
             continue
         seed = int(hashlib.sha256(json.dumps(data["sources"], sort_keys=True).encode()).hexdigest()[:12], 16)
-        candidate = select(root, topic, seed)
+        idea = pool.get(topic)
+        candidate = select(root, topic, seed, idea)
         if candidate:
             candidate["day"] = data["day"]
-            emit(f"**{TASKS[topic]}** · {candidate['passed']}/{candidate['total']} before, all passed after.")
+            title = idea.title if idea else TASKS[topic]
+            emit(f"**{title}** · {candidate['passed']}/{candidate['total']} before, all passed after.")
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 print("proposal=" + json.dumps(candidate), file=f)
             return
@@ -270,21 +289,25 @@ def submit(root, now):
     # Separate, fresh runner. Reconstruct a known transformation, never execute studio or model output.
     data = json.loads(os.environ["PROPOSAL"])
     topic = data["topic"]
-    if topic not in eligible(history(), now):
+    pool = discovery.catalog(root) if topic.startswith("auto_") else {}
+    idea = pool.get(topic)
+    if topic not in eligible(history(), now, pool):
         raise RuntimeError("A review already exists")
     base = os.environ["GITHUB_SHA"]
     if gh("api", f"repos/{STUDIO}/commits/main", "--jq", ".sha") != base:
         raise RuntimeError("Main changed during checks")
-    files = generate(root, topic, data["index"])
+    files = idea.generate(root, data["index"]) if idea else generate(root, topic, data["index"])
+    title = idea.title if idea else TASKS[topic]
+    department = idea.stage if idea else craft.STAGE[topic]
     if fingerprint(files) != data["digest"]:
         raise RuntimeError("Rebuilt files differ from the tested files")
-    total = sum(map(len, examples(topic)))
+    total = sum(map(len, idea.cases() if idea else examples(topic)))
     count = int(data["passed"])
     date = dt.date.fromisoformat(data["day"])
-    if not 0 <= count < total:
+    if not 0 <= (now.date() - date).days <= 2 or not 0 <= count < total:
         raise RuntimeError("No verified improvement")
     seed = int(data["seed"])
-    extra = len(craft.probes(topic, seed))
+    extra = len(idea.cases(seed) if idea else craft.probes(topic, seed))
     branch = PREFIX + topic
     apply(root, files)
     def git(*args):
@@ -294,16 +317,16 @@ def submit(root, now):
     git("diff", "--cached", "--check")
     git("-c", "user.name=github-actions[bot]", "-c",
         "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-        "commit", "-m", TASKS[topic])
+        "commit", "-m", title)
     git("push", "origin", "HEAD:refs/heads/" + branch)
     run = f"https://github.com/{STUDIO}/actions/runs/{int(os.environ['GITHUB_RUN_ID'])}"
     body = (f"From the [AIGC study](https://github.com/{LAB}/blob/cloud-notes/study.json) on {date}. "
-            f"**{craft.STAGE[topic]}**. On synthetic {topic} cases the baseline passed {count}/{total} and the candidate passed "
+            f"**{department}**. On synthetic {topic} cases the baseline passed {count}/{total} and the candidate passed "
             f"{total}/{total}, plus {extra} additional probes with seed {seed}. [Full candidate checks]({run}) passed before submission. "
             "The experiment searches a bounded set of source edits. No generated code from external "
             "documentation or model text is executed. Please review real-world edge cases before merging.")
     link = gh("pr", "create", "--repo", STUDIO, "--base", "main", "--head", branch,
-              "--title", "AIGC · " + TASKS[topic], "--body", body)
+              "--title", "AIGC · " + title, "--body", body)
     emit("Opened " + link)
 
 

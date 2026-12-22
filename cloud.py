@@ -12,6 +12,7 @@ from urllib.error import HTTPError
 
 import study
 import bench
+import discovery
 from craft import STAGES
 
 LAB = "frm4creator-design/AIGC"
@@ -96,7 +97,7 @@ def previous():
         return {}
 
 
-def report(old, today, model=infer):
+def report(old, today, model=infer, documents=None):
     rows = json.loads((study.HERE / "sources.json").read_text())
     evidence = {s: [] for s in STAGES}
     sources, errors = {}, []
@@ -108,6 +109,8 @@ def report(old, today, model=infer):
             if not study.REV.fullmatch(rev):
                 raise ValueError("Invalid commit")
             doc = study.read_file(repo, path, rev)
+            if documents is not None:
+                documents[repo] = doc
             match = [line.strip()[:170] for line in doc.splitlines()
                      if any(k.casefold() in line.casefold() for k in row["terms"])]
             digest = hashlib.sha256(doc.encode()).hexdigest()
@@ -175,7 +178,23 @@ def report(old, today, model=infer):
 
 def main():
     old = previous()
-    data = report(old, dt.datetime.now(dt.timezone.utc).date())
+    today = dt.datetime.now(dt.timezone.utc).date()
+    # Run inference on the weekly study only. All other rankings are local term counts.
+    last = old.get("lastModelAttempt")
+    due = today.weekday() == 0 and last != today.isoformat()
+    documents = {}
+    data = report(old, today, infer if due else lambda _: {}, documents)
+    data["lastModelAttempt"] = today.isoformat() if due else last
+    studio = os.getenv("AIGC_STUDIO")
+    if studio:
+        try:
+            data["leads"] = discovery.research_more(study, today, documents)
+        except (OSError, KeyError, IndexError, ValueError, TypeError) as exc:
+            print("::warning::Optional lead search unavailable. " + type(exc).__name__)
+            data["leads"] = {}
+        data["discovery"] = discovery.cycle(Path(studio), old, data, documents, bench.select)
+    elif old.get("discovery"):
+        raise RuntimeError("Missing disposable studio checkout")
     changed = [repo for repo, row in data["sources"].items()
                if old.get("sources", {}).get(repo, {}).get("content") != row["content"]]
     plan = data["plan"]
@@ -186,6 +205,8 @@ def main():
         for stage in STAGES:
             choice = data["departments"][stage]
             print(f"- **{stage}** · {choice['focus']} · {choice['method']} · {choice['idea']}", file=f)
+        if "discovery" in data:
+            print("\n" + discovery.summary(data["discovery"]), file=f)
         print("\n## Watched documents\n", file=f)
         for name, row in data["sources"].items():
             print(f"- [{name}](https://github.com/{name}/blob/{row['rev']}/{row['path']})"

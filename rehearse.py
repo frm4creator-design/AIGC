@@ -13,6 +13,8 @@ import tempfile
 
 import bench
 import craft
+import discovery
+import datetime as dt
 
 
 def copy_studio(src, dest):
@@ -92,7 +94,7 @@ print(json.dumps([result['report']['canSpend'], result['review'], result['prompt
                "and restored the level between cues. No AI video was rendered.")
 
 
-def rehearse(studio, seed, full):
+def rehearse(studio, seed, full, discoveries=False):
     bench.emit(f"# Six-stage rehearsal\n\nSynthetic seed {seed}. All edits stay in temporary copies.")
     bench.emit("| Department | Experiment | Baseline | Candidate | Extra cases |\n"
                "|---|---|---:|---:|---:|")
@@ -119,6 +121,22 @@ def rehearse(studio, seed, full):
                     extra += probes
         bench.emit(f"\n**{len(built)} new candidates** · {passed}/{total} baseline · "
                    f"{total}/{total} after · {extra} additional cases passed individually.")
+        if discoveries:
+            data = bench.latest()
+            bench.priorities(data, dt.datetime.now(dt.timezone.utc))
+            pool = discovery.qualified(studio, data)
+            if not pool:
+                bench.emit("No qualified discoveries for this studio revision yet.")
+            for key in list(pool)[-discovery.BUDGET:]:
+                idea = pool[key]
+                with tempfile.TemporaryDirectory(dir=tmp) as scratch:
+                    trial = copy_studio(studio, Path(scratch) / "studio")
+                    item = bench.select(trial, key, seed, idea)
+                    if not item:
+                        raise RuntimeError(f"Failed to reproduce {key}")
+                    bench.apply(combined, idea.generate(combined, item["index"]))
+                    bench.emit(f"- Discovered · {idea.title} · {item['passed']}/{item['total']} before, "
+                               f"{item['total']}/{item['total']} after and {len(idea.cases(seed))} extra.")
         run_suite(combined, "test_cloud_*.py")
         absent = [t for t in craft.TITLES if not (combined / bench.paths(t)[1]).is_file()]
         if absent:
@@ -134,5 +152,6 @@ if __name__ == "__main__":
     cli.add_argument("studio", type=Path)
     cli.add_argument("--seed", type=int, default=int(os.getenv("GITHUB_RUN_ID", "1")))
     cli.add_argument("--full", action="store_true")
+    cli.add_argument("--discoveries", action="store_true")
     args = cli.parse_args()
-    rehearse(args.studio.resolve(), args.seed, args.full)
+    rehearse(args.studio.resolve(), args.seed, args.full, args.discoveries)
