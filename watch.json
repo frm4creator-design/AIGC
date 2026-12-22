@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-22",
+  "attempted": false,
+  "status": "no_free_key",
+  "lessons": [
+    {
+      "id": "1LE4Se3nt_Q",
+      "date": "2026-12-22",
+      "provider": "vidIQ",
+      "duration": 21,
+      "video": true,
+      "audio": true,
+      "beats": [
+        [
+          0,
+          "challenge",
+          "setup",
+          "selfie",
+          "inset",
+          "voice_over_beat"
+        ],
+        [
+          5,
+          "unknown",
+          "attempt",
+          "overhead",
+          "hard_cut",
+          "action_sync"
+        ],
+        [
+          8,
+          "unknown",
+          "attempt",
+          "detail",
+          "montage",
+          "action_sync"
+        ],
+        [
+          11,
+          "unknown",
+          "attempt",
+          "detail",
+          "hold",
+          "speech"
+        ],
+        [
+          15,
+          "unknown",
+          "comparison",
+          "split_screen",
+          "inset",
+          "pause"
+        ]
+      ]
+    }
+  ],
+  "seen": [
+    "1LE4Se3nt_Q"
+  ],
+  "columns": [
+    "second",
+    "hook",
+    "story",
+    "camera",
+    "edit",
+    "sound"
+  ],
+  "candidate": "ZTjBZtDXtR0"
+}
