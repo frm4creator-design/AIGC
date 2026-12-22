@@ -4,6 +4,15 @@
 
 AIGC studies public projects, tests small changes to [Aidrama](https://github.com/frm4creator-design/Aidrama) and opens pull requests for human review. GitHub-hosted Linux runners handle the work even when the Mac is off. The lab needs no paid inference service or personal token.
 
+## Public creator research
+
+The existing daily study samples nine public YouTube feeds and one Hacker News search for ChatGPT discussions. The `creator` section in [study.json](https://raw.githubusercontent.com/frm4creator-design/AIGC/cloud-notes/study.json) contains links, topic tags, title cues, timestamps, counts and editing grids. No transcripts, private scripts, video downloads, social logins or paid API calls are required. Title cues are guesses based on metadata.
+
+- The sample includes up to twelve recent uploads per channel. The shortlist rotates through uploads from the last fourteen days and favours new references over the last six sampled dates. Coverage includes tool reviews, filmmaking, storytelling and product announcements.
+- `gainedPerHour` compares two observations between one and 72 hours apart. Otherwise `lifetimePerHour` divides by hours since publication with a one-hour floor. `vsPeerMedian` uses the same metric for at least three other sampled uploads on that channel. Upload age and format can differ. Neither this ratio nor discussion points establish virality.
+- A missing feed is marked unavailable. An empty list can also mean there were no recent uploads with usable counts. Check the date before using the report.
+- `aidramaCuts` is included only after Aidrama's `review_cut.check_edits` accepts three sample timelines and rejects a broken cut in each. This tests timing continuity only. It cannot approve a script, final edit or publication.
+
 ## Six stages and 16 starting experiments
 
 | Department | What the builder can propose | What still needs people |

@@ -13,6 +13,7 @@ from urllib.error import HTTPError
 import study
 import bench
 import discovery
+import creator_signals
 from craft import STAGES
 
 LAB = "frm4creator-design/AIGC"
@@ -193,6 +194,7 @@ def main():
             print("::warning::Optional lead search unavailable. " + type(exc).__name__)
             data["leads"] = {}
         data["discovery"] = discovery.cycle(Path(studio), old, data, documents, bench.select)
+        creator_signals.update(data, old, Path(studio), int(dt.datetime.now(dt.timezone.utc).timestamp()))
     elif old.get("discovery"):
         raise RuntimeError("Missing disposable studio checkout")
     changed = [repo for repo, row in data["sources"].items()
@@ -205,6 +207,16 @@ def main():
         for stage in STAGES:
             choice = data["departments"][stage]
             print(f"- **{stage}** · {choice['focus']} · {choice['method']} · {choice['idea']}", file=f)
+        if "creator" in data:
+            signals = data["creator"]
+            print("\n## Creator references\n", file=f)
+            print(f"{len(signals['videos'])} video leads, {len(signals['discussion'])} discussions, "
+                  f"{len(signals.get('aidramaCuts', {}))} Aidrama timing grids checked. "
+                  f"{len(signals['unavailable'])} feeds unavailable.\n", file=f)
+            for row in signals["videos"]:
+                metric = row["metric"]
+                print(f"- [{row['channel']}]({row['url']}) · {row['subject']} · "
+                      f"{row['views']} views · {metric} {row[metric]}", file=f)
         if "discovery" in data:
             print("\n" + discovery.summary(data["discovery"]), file=f)
         print("\n## Watched documents\n", file=f)
