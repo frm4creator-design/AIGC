@@ -39,8 +39,52 @@
       "method": "Qwen2.5-Coder-1.5B"
     }
   },
+  "discovery": {
+    "budget": 2,
+    "day": "2026-12-22",
+    "discovered": 28,
+    "records": {
+      "auto_18dec1b6eda1840f": {
+        "before": 4,
+        "day": "2026-12-22",
+        "evidence": [],
+        "extra": 8,
+        "index": 1,
+        "kind": "blank",
+        "seed": 244682366843643,
+        "stage": "Directing",
+        "status": "qualified",
+        "title": "Treat whitespace-only shot.transition as missing in producer review",
+        "total": 8
+      },
+      "auto_eea6ca30895ad22e": {
+        "before": 3,
+        "day": "2026-12-22",
+        "evidence": [
+          "zenstory-ai/drama-skills",
+          "OpenMontageInc/OpenMontage",
+          "ArcReel/ArcReel"
+        ],
+        "extra": 8,
+        "index": 1,
+        "kind": "shift",
+        "seed": 201332845281406,
+        "stage": "AI video generation",
+        "status": "qualified",
+        "title": "Trace changes in asset across shots sharing the same job",
+        "total": 8
+      }
+    },
+    "remaining": 26,
+    "revision": "2919ccf94bf839ff00f87826",
+    "spent": 2
+  },
   "history": [],
   "lastModelAttempt": null,
+  "leads": {
+    "tetherto/qvac": "ea0da26c35c6422a4e478fe3e033b4fbe56c46c8",
+    "vavo/lora-pilot": "0f68cb4a007a2bb530bb5984596c7c58bca6b148"
+  },
   "plan": {
     "example": 0,
     "focus": "source",
