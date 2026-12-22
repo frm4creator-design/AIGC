@@ -1,0 +1,61 @@
+{
+  "day": "2026-12-22",
+  "history": [],
+  "plan": {
+    "focus": "clock",
+    "idea": "test idea. The video editing tool has a clock that is invalid, causing the subtitles to be displayed incorrectly. An edge case is,",
+    "method": "Qwen2.5-Coder-1.5B"
+  },
+  "schema": 1,
+  "signals": {
+    "blank": 5,
+    "clock": 6,
+    "handset": 12,
+    "source": 4
+  },
+  "sources": {
+    "ArcReel/ArcReel": {
+      "content": "be43864366d5cddd3ede0e0751b801c8c6a479fe11ecb6de2784d470a058e981",
+      "hits": 4,
+      "path": "README.md",
+      "rev": "2dd9c64fec35c81083467e9e448cc32aa447b255"
+    },
+    "Breakthrough/PySceneDetect": {
+      "content": "78471a94e4cc4390060e18ecf3a8f0c640803e3c80952415494330a63dcdf8d2",
+      "hits": 22,
+      "path": "scenedetect/detectors/adaptive_detector.py",
+      "rev": "0cf0f111081f9058404db359590bb40f1a1cd79b"
+    },
+    "FFmpeg/FFmpeg": {
+      "content": "ac101cec38d8d561dc3af56aa482e3de7c3e8d86ca8f282b5b2e5554e06e86d1",
+      "hits": 3,
+      "path": "doc/ffmpeg.texi",
+      "rev": "e33b59575e3da3b128f48198b67694e168a951d1"
+    },
+    "OpenMontageInc/OpenMontage": {
+      "content": "d43c81529e823e8ec8e355754a92052333cb950698d558b7bc3f6f78d63bc6ee",
+      "hits": 9,
+      "path": "README.md",
+      "rev": "4daa0566053be270ee6109dee0b0c940bcce7301"
+    },
+    "jtydhr88/screenwriting-skills": {
+      "content": "6ab5b529c4ed29a0f196489948b5b36c482fc9d2dc38865f27b09a025aed53c3",
+      "hits": 11,
+      "path": "README.md",
+      "rev": "81110874ee98d4415f86efb8310e06b0e778e2d9"
+    },
+    "m-bain/whisperX": {
+      "content": "cd84507e53e25c5acedd228c8c32856897f22d6fe3499aec33c200ba79a456f5",
+      "hits": 29,
+      "path": "README.md",
+      "rev": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365"
+    },
+    "zenstory-ai/drama-skills": {
+      "content": "9ef85c3211bc09400874a4dbad372556118fa3f577d58e40d9bd4de355b5488e",
+      "hits": 25,
+      "path": "README_EN.md",
+      "rev": "14bc7302948990ceb1fcde4f7ae6b7c9cee6d9fa"
+    }
+  },
+  "unavailable": []
+}
