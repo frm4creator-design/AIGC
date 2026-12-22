@@ -34,7 +34,7 @@ class TestCloud(unittest.TestCase):
             bench.priorities(note, NOW)
 
     def test_untrusted_model(self):
-        self.assertEqual(cloud.interpret("clock|Try invalid seconds in an SRT file.")["focus"], "clock")
+        self.assertEqual(cloud.interpret("clock|1")["focus"], "clock")
         with self.assertRaises(ValueError):
             cloud.interpret("submit|create arbitrary files")
 
@@ -123,7 +123,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIsNone(report["departments"]["Sound design"]["focus"])
         self.assertNotIn("duck", bench.priorities(report, NOW))
         with self.assertRaises(ValueError):
-            cloud.interpret("duck|Do not accept a different topic.", ["conform"])
+            cloud.interpret("duck|1", ["conform"])
 
     @patch("study.api", side_effect=OSError("offline"))
     def test_outage_does_not_publish(self, _):
@@ -138,6 +138,18 @@ class PipelineTests(unittest.TestCase):
             fetch.assert_not_called()
             select.assert_not_called()
 
+    def test_model_chooses_a_real_example(self):
+        for topic in bench.TASKS:
+            for index in range(3):
+                result = cloud.interpret(f"{topic}|{index}")
+                self.assertIn(bench.TASKS[topic], result["idea"])
+                self.assertEqual(result["example"], index)
+        with self.assertRaises(ValueError):
+            cloud.interpret("axis|999")
+        with self.assertRaises(ValueError):
+            cloud.interpret("axis|invent a new story")
+        self.assertNotIn("UNTRUSTED", cloud.interpret("axis|0 UNTRUSTED")["idea"])
+
     def test_no_ambiguous_or_repeated_patch(self):
         import craft
         with tempfile.TemporaryDirectory() as d:
@@ -151,4 +163,3 @@ class PipelineTests(unittest.TestCase):
             bench.apply(root, bench.generate(root, "spots", 1))
             with self.assertRaises(ValueError):
                 bench.generate(root, "spots", 1)
-
