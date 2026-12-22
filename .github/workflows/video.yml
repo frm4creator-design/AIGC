@@ -1,0 +1,66 @@
+name: Study one public Short
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '11 2 * * *'
+  push:
+    branches: [main]
+    paths: [.github/workflows/video.yml]
+permissions:
+  contents: read
+concurrency:
+  group: public-video-study
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main' && github.repository == 'frm4creator-design/AIGC'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            video_study.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: cloud-notes
+          path: notes
+      - name: Select one new Short for the Malaysia date
+        id: plan
+        env:
+          PHASE: plan
+          FREE_VIDEO_KEY: ${{ secrets.AIGC_GEMINI_FREE_KEY != '' && 'configured' || '' }}
+        run: |
+          set -euo pipefail
+          test ! -L notes/watch.json
+          test ! -L notes/study.json
+          python3 -IB video_study.py
+      - name: Persist the one-attempt limit before analysis
+        working-directory: notes
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- watch.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record daily video selection"
+            git push origin HEAD:refs/heads/cloud-notes
+          fi
+      - name: Analyze only the public URL with the dedicated free account
+        if: steps.plan.outputs.run == 'yes'
+        env:
+          PHASE: observe
+          FREE_VIDEO_KEY: ${{ secrets.AIGC_GEMINI_FREE_KEY }}
+        run: python3 -IB video_study.py
+      - name: Save only timecodes and production categories
+        if: steps.plan.outputs.run == 'yes'
+        working-directory: notes
+        run: |
+          set -euo pipefail
+          git add -- watch.json
+          git commit -m "Record verified video evidence or coverage gap"
+          git push origin HEAD:refs/heads/cloud-notes
