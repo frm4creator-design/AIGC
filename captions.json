@@ -1,0 +1,24 @@
+{
+  "examples": [
+    ["tidak", "tak", true],
+    ["tidak", "dah", false],
+    ["RM1200", "seribu dua ratus ringgit", true],
+    ["RM1200", "RM120", false],
+    ["pukul 8", "pukul lapan", true],
+    ["pukul 8", "pukul sembilan", false],
+    ["ibu", "mak", true]
+  ],
+  "checks": [
+    ["amount unchanged", ["RM1200"], "Dia transfer RM 1200", false],
+    ["amount in words", ["RM1200"], "Dia bayar seribu dua ratus ringgit", false],
+    ["spoken denial", ["tidak"], "Saya tak pernah sign", false],
+    ["family address", ["ibu", "pukul 8"], "Mak sampai pukul lapan", false],
+    ["negation removed", ["tidak"], "Saya pernah sign", true],
+    ["decimal place", ["RM1200"], "Dia bayar RM12000", true],
+    ["wrong hour", ["pukul 8"], "Ibu sampai pukul 9", true],
+    ["wrong name", ["Amal"], "Amir dah bank in", true],
+    ["roles reversed", ["Amal", "Rafi", "RM1200"], "Rafi bayar Amal RM1200", true],
+    ["unseen wording", ["pukul 8"], "Jam lapan dia sampai", false]
+  ],
+  "context": "For the roles-reversed case, Amal must pay Rafi. All examples are synthetic. The final field in checks means a content error requires review. The examples field uses true for an accepted alternative."
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "repo": "FFmpeg/FFmpeg",
+    "path": "doc/ffmpeg.texi",
+    "reviewed": "e33b59575e3da3b128f48198b67694e168a951d1",
+    "license_hint": "NOASSERTION",
+    "topic": "FFmpeg compatibility",
+    "terms": [
+      "fps_mode",
+      "vsync",
+      "passthrough",
+      "framemd5"
+    ],
+    "note": "The per-stream passthrough mode preserves incoming frame timing.",
+    "trial": "Test director/frame_audit.py and MY-Studio/screening.py with motion and duplicate frames. Check the optional OpenMontage bridge separately."
+  },
+  {
+    "repo": "Breakthrough/PySceneDetect",
+    "path": "scenedetect/detectors/adaptive_detector.py",
+    "reviewed": "0cf0f111081f9058404db359590bb40f1a1cd79b",
+    "license_hint": "BSD-3-Clause",
+    "topic": "Cut detection",
+    "terms": [
+      "adaptive_threshold",
+      "window_width",
+      "min_content_val"
+    ],
+    "note": "Neighbouring frames provide context for distinguishing cuts from camera movement.",
+    "trial": "Benchmark director/frame_audit.py against labelled pans, flashes and hard cuts. Count false alarms and misses separately."
+  },
+  {
+    "repo": "m-bain/whisperX",
+    "path": "README.md",
+    "reviewed": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365",
+    "license_hint": "BSD-2-Clause",
+    "topic": "Malay subtitles",
+    "terms": [
+      "alignment",
+      "timestamp",
+      "language",
+      "overlap"
+    ],
+    "note": "Word timing and speaker attribution can be reviewed separately. Language coverage and overlapping speech need testing.",
+    "trial": "Compare proposed cues with hand-timed, consented Malay lines. Track median and worst timing error plus changes to names, numbers and negation. Keep the audio local."
+  },
+  {
+    "repo": "zenstory-ai/drama-skills",
+    "path": "README_EN.md",
+    "reviewed": "14bc7302948990ceb1fcde4f7ae6b7c9cee6d9fa",
+    "license_hint": "MIT",
+    "topic": "Shot continuity",
+    "terms": [
+      "continuity",
+      "reference",
+      "lock",
+      "prop"
+    ],
+    "note": "Repeat a fixed visual description for a detail that must persist across shots.",
+    "trial": "Compare prompts from director/producer.py on a three-shot phone scene with and without a continuity rule. Count wrong hands, wrong phones and false alarms after a visible handoff."
+  },
+  {
+    "repo": "OpenMontageInc/OpenMontage",
+    "path": "README.md",
+    "reviewed": "4daa0566053be270ee6109dee0b0c940bcce7301",
+    "license_hint": "AGPL-3.0",
+    "topic": "Edit decisions",
+    "terms": [
+      "decision log",
+      "mixing",
+      "ducking",
+      "timeline"
+    ],
+    "note": "A decision log can explain why a mix or edit was chosen.",
+    "trial": "For one synthetic phone call, log the reason for a music dip and blind-test word intelligibility against the original mix. Record loudness and intelligibility separately."
+  },
+  {
+    "repo": "ArcReel/ArcReel",
+    "path": "README.md",
+    "reviewed": "2dd9c64fec35c81083467e9e448cc32aa447b255",
+    "license_hint": "AGPL-3.0",
+    "topic": "Production costs",
+    "terms": [
+      "成本",
+      "费用",
+      "用量",
+      "估算",
+      "道具"
+    ],
+    "note": "Keep quoted cost and actual usage separate while reusing asset references.",
+    "trial": "Reconcile a synthetic retry, a cancelled job and a reused insert in director/producer.py. Require zero double charges. Never order a generation."
+  },
+  {
+    "repo": "jtydhr88/screenwriting-skills",
+    "path": "README.md",
+    "reviewed": "81110874ee98d4415f86efb8310e06b0e778e2d9",
+    "license_hint": "MIT",
+    "topic": "Writing",
+    "terms": [
+      "sw-scene-craft",
+      "value turn",
+      "dialogue",
+      "reversal"
+    ],
+    "note": "Check what changes for the character during a scene and show the turn through an action.",
+    "trial": "Compare two original cold opens. Ask unbriefed viewers what changed by ten seconds and which clue supports that answer. Track unsupported guesses separately."
+  }
+]
