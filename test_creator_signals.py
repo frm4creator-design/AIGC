@@ -34,7 +34,7 @@ def sample(url):
 class TestCreator(unittest.TestCase):
     def test_first_sample_separates_sources_and_no_title(self):
         study = cs.collect({}, NOW, sample)
-        self.assertEqual(len(study["unavailable"]), len(cs.CHANNELS)-1)
+        self.assertEqual(len(study["unavailable"]), len(cs.CHANNELS)+1)
         self.assertEqual(study["discussion"][0]["points"], 123)
         lead, = study["videos"]
         self.assertEqual((lead["subject"], lead["titleCue"]), ("ChatGPT", "comparison"))
@@ -42,6 +42,20 @@ class TestCreator(unittest.TestCase):
         self.assertNotIn("gain", lead)
         self.assertNotIn("SECRETTEST", json.dumps(study))
         self.assertIs(study, cs.collect(study, NOW+1, None))
+
+    def test_video_search_fallback(self):
+        key = "19b89bd3-539f-4852-ad10-28995038a008"
+        url = "https://example.org/videos/watch/" + key
+        v = dict(name="Example ChatGPT review", url=url, nsfw=False, views=20,
+                 publishedAt=dt.datetime.fromtimestamp(NOW-86400, dt.timezone.utc).isoformat())
+        raw = json.dumps(dict(data=[v, dict(v, nsfw=True), dict(v, url="file:///x"),
+                                    dict(v, views=-1), dict(v, url=url+"?q=1")]))
+        row, = cs.peer_videos(raw, NOW, {key: [NOW-7200, 14]}, "ChatGPT")
+        self.assertEqual((row["gainedPerHour"], row["titleCue"]), (3, "test"))
+        first = cs.collect({}, NOW, lambda u: raw if "sepiasearch" in u else b"bad")
+        self.assertEqual(len(first["videos"]), 1)
+        self.assertEqual(first["samples"][key], [NOW, 20])
+        self.assertNotIn("Example ChatGPT", json.dumps(first))
 
     def test_growth_and_rotation(self):
         first = cs.collect({}, NOW, sample)
@@ -69,7 +83,8 @@ class TestCreator(unittest.TestCase):
             checker.write_text("def check_edits(rows,t): return rows[1]['in'] != rows[0]['out']")
             self.assertEqual([sum(c) for c in cs.checked_cuts(p).values()], [31, 30, 31])
 
-    def test_limits_and_failures(self):
+    @patch("builtins.print")
+    def test_limits_and_failures(self, _log):
         data = {"plan": "a"*112000}
         with patch.object(cs, "collect", return_value={}), patch.object(cs, "checked_cuts", return_value={}):
             cs.update(data, {}, Path("."), NOW)

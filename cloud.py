@@ -215,7 +215,9 @@ def main():
                   f"{len(signals['unavailable'])} feeds unavailable.\n", file=f)
             for row in signals["videos"]:
                 metric = row["metric"]
-                print(f"- [{row['channel']}]({row['url']}) · {row['subject']} · "
+                source = ("PeerTube" if row["channel"] == "PeerTube"
+                          else f"[{row['channel']}]({row['url']})")
+                print(f"- {source} · {row['subject']} · "
                       f"{row['views']} views · {metric} {row[metric]}", file=f)
         if "discovery" in data:
             print("\n" + discovery.summary(data["discovery"]), file=f)

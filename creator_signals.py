@@ -74,17 +74,46 @@ def videos(name, raw, now, previous):
         if not 0 <= age <= 30*86400 or not 0 <= views < 10**12:
             continue
         title = item.findtext("{*}title", "")[:250]
-        base = views / max(1, age/3600)
-        row = dict(id=video, channel=name, kind=kind, published=published, views=views,
-                   subject=classify(title, TOPIC, kind), titleCue=classify(title, CUES, "unknown"),
-                   lifetimePerHour=round(base, 2))
-        if video in previous:
-            when, count = previous[video]
-            if 3600 <= now-when <= 3*86400 and views >= count:
-                row.update(gain=views-count, hours=round((now-when)/3600, 2),
-                           gainedPerHour=round((views-count)*3600/(now-when), 2))
+        row = dict(id=video, channel=name, kind=kind,
+                   subject=classify(title, TOPIC, kind), titleCue=classify(title, CUES, "unknown"))
+        observe(row, now, previous, published, views)
         rows.append(row)
     return rows
+
+
+def peer_videos(raw, now, previous, topic):
+    """Sepia Search returns public PeerTube metadata. Never fetch URLs from results."""
+    rows = []
+    for v in json.loads(raw)["data"][:12]:
+        try:
+            url = v["url"]
+            if v.get("nsfw") is not False or not re.fullmatch(
+                    r"https://(?:[a-zA-Z0-9-]{1,63}\.){1,6}[a-zA-Z]{2,20}/videos/watch/"
+                    r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", url):
+                continue
+            published = int(dt.datetime.fromisoformat(v["publishedAt"]).timestamp())
+            views = int(v["views"])
+            if not 0 <= now-published <= 14*86400 or not 0 < views < 10**12:
+                continue
+            title = v["name"][:250]
+            row = dict(id=url.rsplit("/", 1)[1], channel="PeerTube", kind=topic, url=url,
+                       subject=classify(title, TOPIC, topic), titleCue=classify(title, CUES, "unknown"))
+            observe(row, now, previous, published, views)
+            row["metric"] = "gainedPerHour" if "gain" in row else "lifetimePerHour"
+            rows.append(row)
+        except (ValueError, KeyError, TypeError, OverflowError):
+            continue
+    return rows
+
+
+def observe(row, now, previous, published, views):
+    row.update(published=published, views=views,
+               lifetimePerHour=round(views / max(1, (now-published)/3600), 2))
+    if row["id"] in previous:
+        when, count = previous[row["id"]]
+        if 3600 <= now-when <= 3*86400 and views >= count:
+            row.update(gain=views-count, hours=round((now-when)/3600, 2),
+                       gainedPerHour=round((views-count)*3600/(now-when), 2))
 
 
 def discussion(raw, now):
@@ -111,9 +140,17 @@ def collect(old, now, get=fetch):
     urls["discussion"] = ("https://hn.algolia.com/api/v1/search?tags=story&query=ChatGPT"
                           "&hitsPerPage=15&numericFilters=created_at_i%3E" + str(now-7*86400))
 
+    since = dt.datetime.fromtimestamp(now-14*86400, dt.timezone.utc).date().isoformat()
+    searches = {"ChatGPT": "ChatGPT", "AI video": "AI%20video"}
+    for topic, query in searches.items():
+        urls[topic] = ("https://sepiasearch.org/api/v1/search/videos?search=" + query +
+                       "&nsfw=false&sort=-views&count=12&startDate=" + since + "T00%3A00%3A00.000Z")
+
     def sample(name):
         try:
             raw = get(urls[name])
+            if name in searches:
+                return peer_videos(raw, now, prev, name)
             return discussion(raw, now) if name == "discussion" else videos(name, raw, now, prev)
         except Exception:
             # Network, private channels, missing metrics and schema changes are independent.
@@ -126,6 +163,7 @@ def collect(old, now, get=fetch):
     samples, candidates = {}, []
     recent = [i for i in old.get("rotation", []) if i[0] != day][-6:]
     seen = {key for _, ids in recent for key in ids}
+    peer = {topic: feeds.pop(topic) or [] for topic in searches}
     for rows in feeds.values():
         for row in rows or ():
             samples[row["id"]] = [now, row["views"]]
@@ -146,6 +184,12 @@ def collect(old, now, get=fetch):
     for kind in ("tools", "story", "film", "official", "tools"):
         choices = [r for r in candidates if r["kind"] == kind and
                    all(r["channel"] != s["channel"] for s in selected)]
+        if choices:
+            selected.append(max(choices, key=rank))
+    for rows in peer.values():
+        for row in rows:
+            samples[row["id"]] = [now, row["views"]]
+        choices = [r for r in rows if all(r["id"] != s["id"] for s in selected)]
         if choices:
             selected.append(max(choices, key=rank))
     return dict(date=day, sampledUTC=now, unavailable=failed, videos=selected,
