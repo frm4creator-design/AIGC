@@ -46,11 +46,87 @@
     "rotation": [
       [
         "2026-12-22",
-        []
+        [
+          "19b89bd3-539f-4852-ad10-28995038a008",
+          "3b55ed2a-dcca-4ac4-9834-07072e12e372"
+        ]
       ]
     ],
-    "sampledUTC": 1797918854,
-    "samples": {},
+    "sampledUTC": 1797919086,
+    "samples": {
+      "0ede932e-8ff8-4463-aeaf-fd6fab89024f": [
+        1797919086,
+        1
+      ],
+      "19b89bd3-539f-4852-ad10-28995038a008": [
+        1797919086,
+        67
+      ],
+      "1b10d9c8-d5f2-4615-87fc-bc599cee3b1a": [
+        1797919086,
+        12
+      ],
+      "2490e24e-c6e1-4c82-abb7-12f04d5f483b": [
+        1797919086,
+        17
+      ],
+      "27a6e874-a994-4fcc-b82d-93cee0c3e4d4": [
+        1797919086,
+        15
+      ],
+      "2a72c3bc-7135-4b4a-a5f6-9b50484b1e4d": [
+        1797919086,
+        1
+      ],
+      "3b55ed2a-dcca-4ac4-9834-07072e12e372": [
+        1797919086,
+        48
+      ],
+      "76676a37-4173-4e47-a3a3-798501f125d6": [
+        1797919086,
+        2
+      ],
+      "7ba3a85d-14d9-452b-9cd7-28019f7cc398": [
+        1797919086,
+        29
+      ],
+      "7e0898bc-c13e-449f-8d4a-ce3c92393249": [
+        1797919086,
+        1
+      ],
+      "83f92929-bacc-487c-a40b-f1a3cfbca199": [
+        1797919086,
+        28
+      ],
+      "9eeffe51-4b8d-4901-8ec6-e5eefa464ca1": [
+        1797919086,
+        1
+      ],
+      "b786fed9-d88d-40da-8e54-0e8acefd95e4": [
+        1797919086,
+        17
+      ],
+      "bb69e674-9a62-4932-bf5a-cf21fd4a857f": [
+        1797919086,
+        10
+      ],
+      "be4b1f95-44c6-44c5-8a54-8df9358da996": [
+        1797919086,
+        29
+      ],
+      "f05cd031-99d3-466e-a169-51dbfbcde7ab": [
+        1797919086,
+        11
+      ],
+      "f731de96-1cb4-4b51-9821-2b5d74520f08": [
+        1797919086,
+        10
+      ],
+      "fb0fd092-9c30-4c86-84b7-ee5148c9699c": [
+        1797919086,
+        3
+      ]
+    },
     "unavailable": [
       "mshaffuan",
       "Zach King",
@@ -62,7 +138,32 @@
       "The AI Advantage",
       "OpenAI"
     ],
-    "videos": []
+    "videos": [
+      {
+        "channel": "PeerTube",
+        "id": "19b89bd3-539f-4852-ad10-28995038a008",
+        "kind": "ChatGPT",
+        "lifetimePerHour": 2.93,
+        "metric": "lifetimePerHour",
+        "published": 1797836751,
+        "subject": "ChatGPT",
+        "titleCue": "comparison",
+        "url": "https://aitv.hulo.site/videos/watch/19b89bd3-539f-4852-ad10-28995038a008",
+        "views": 67
+      },
+      {
+        "channel": "PeerTube",
+        "id": "3b55ed2a-dcca-4ac4-9834-07072e12e372",
+        "kind": "AI video",
+        "lifetimePerHour": 0.32,
+        "metric": "lifetimePerHour",
+        "published": 1797373300,
+        "subject": "AI video",
+        "titleCue": "unknown",
+        "url": "https://aitv.hulo.site/videos/watch/3b55ed2a-dcca-4ac4-9834-07072e12e372",
+        "views": 48
+      }
+    ]
   },
   "day": "2026-12-22",
   "departments": {
