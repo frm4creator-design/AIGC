@@ -1,0 +1,59 @@
+name: Rehearse studio improvements
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */6 * * *'
+  push:
+    branches: [main]
+    paths: [bench.py, .github/workflows/replay.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: lab
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: frm4creator-design/Aidrama
+          ref: main
+          persist-credentials: false
+          path: studio
+      - name: Try each experiment on a fresh copy and run its regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import os, random, shutil, subprocess, sys, tempfile
+          from pathlib import Path
+          sys.path.insert(0, 'lab')
+          import bench
+          seed = int(os.environ['GITHUB_RUN_ID'])
+          rng = random.Random(seed)
+          print('# Read-only studio rehearsal')
+          print('Synthetic sample seed', seed)
+          for topic, title in bench.TASKS.items():
+              with tempfile.TemporaryDirectory() as tmp:
+                  target = Path(tmp) / 'studio'
+                  shutil.copytree('studio', target, ignore=shutil.ignore_patterns('.git'))
+                  item = bench.select(target, topic)
+                  if item is None:
+                      print(f'- {title} — no eligible improvement')
+                      continue
+                  subprocess.run([sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'director',
+                                  '-p', f'test_cloud_{topic}.py'], cwd=target, check=True)
+                  print(f"- {title} — {item['passed']}/{item['total']} before, {item['total']}/{item['total']} after")
+                  if topic == 'clock':
+                      extra = []
+                      for _ in range(64):
+                          m, s = rng.randrange(100), rng.randrange(100)
+                          extra.append((f'00:{m:02}:{s:02},123', m >= 60 or s >= 60))
+                      passed = bench.score(target, topic, extra)
+                      print(f'  - New timing examples passed {passed}/64')
+                      if passed != len(extra):
+                          raise SystemExit('An unseen timestamp failed')
+          PY
