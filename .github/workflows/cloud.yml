@@ -1,0 +1,57 @@
+name: Cloud research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+  push:
+    branches: [main]
+    paths: [cloud.py, sources.json, study.py, .github/workflows/cloud.yml]
+permissions:
+  contents: read
+concurrency:
+  group: public-study
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      note: ${{ steps.review.outputs.note }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest -v
+      - id: review
+        env:
+          AIGC_GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B cloud.py
+  submit-notes:
+    needs: study
+    if: needs.study.outputs.note != '' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - name: Record data only on the cloud-notes branch
+        env:
+          NOTE: ${{ needs.study.outputs.note }}
+        run: |
+          set -euo pipefail
+          if git show-ref -q --verify refs/remotes/origin/cloud-notes; then
+            git switch --track origin/cloud-notes
+          else
+            git switch --orphan cloud-notes
+          fi
+          printf '%s' "$NOTE" | jq -eS 'select(.schema == 1 and (.sources | length >= 4))' > study.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- study.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record public study evidence and experiment priorities"
+            git push origin HEAD:refs/heads/cloud-notes
+          fi
