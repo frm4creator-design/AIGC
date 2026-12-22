@@ -16,6 +16,14 @@ The existing daily job checks the [TikTok AI chart](https://ignix.social/trends/
 - Reuse a populated report on a same-day rerun. All requests use fixed public sources and bounded responses. No tracking links are fetched, and the collector uses no personal token, paid APIs, inference calls, video files or social login.
 - `creator.aidramaCuts` is included only after Aidrama's `review_cut.check_edits` accepts three sample timelines and rejects a broken cut in each. This tests continuity only. Private scripts and approvals remain separate.
 
+## One Short per day
+
+[Video study](https://github.com/frm4creator-design/AIGC/actions/workflows/video.yml) selects a new public YouTube Short from the shortlist after chart collection. At 10:11 Malaysia time the workflow checks freshness, skips known clips and commits a reservation to [watch.json](https://raw.githubusercontent.com/frm4creator-design/AIGC/cloud-notes/watch.json) before making at most one request per local date. No retries or fallback models. The 12 most recent lessons use approximate timecodes and a fixed vocabulary. They describe creative choices, never measured retention or the reason a clip performed well.
+
+The optional repository secret `AIGC_GEMINI_FREE_KEY` must come from a dedicated Gemini API project without billing. Never use a paid project. Remove the secret before any billing change. The key alone cannot report a project's billing state. No key means no requests. Only a public YouTube URL and fixed analysis instructions are sent. No social login, private drafts, transcripts, video files, arbitrary model output or account data are published. Timed observations are public. The separate, one-time reference uses vidIQ. This workflow never spends vidIQ credits.
+
+Only `video_audio` or `video_only` records a successful new review. Video token evidence is required, and absent audio tokens suppress all sound observations. Other statuses indicate a gap and retain previous lessons. In particular, a reserved URL is not evidence of playback. TikTok and Instagram charts are research leads only.
+
 ## Six stages and 16 starting experiments
 
 | Department | What the builder can propose | What still needs people |
