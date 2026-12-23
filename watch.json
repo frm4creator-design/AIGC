@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "attempted": true,
-  "status": "video_only",
+  "status": "reserved",
   "lessons": [
     {
       "id": "1LE4Se3nt_Q",
@@ -100,5 +100,6 @@
     "edit",
     "sound"
   ],
-  "candidate": "ZTjBZtDXtR0"
+  "candidate": "_RnItaygUjU",
+  "referenceChannel": "mshaffuan"
 }
