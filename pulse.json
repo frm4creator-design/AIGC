@@ -1,9 +1,9 @@
 {
   "schema": "429-public-v1",
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "status": {
     "TikTok": "measured",
-    "Instagram Reels": "measured"
+    "Instagram Reels": "missing_or_undecodable"
   },
   "lessons": [
     {
@@ -500,12 +500,170 @@
           ]
         }
       }
+    },
+    {
+      "platform": "TikTok",
+      "page": 199524388,
+      "credit": "https://commons.wikimedia.org/?curid=199524388",
+      "license": "Public domain",
+      "post": "https://www.tiktok.com/@beautiful_chaos_24_7/video/7250842190782516522",
+      "onChart": false,
+      "date": "2026-12-24",
+      "digest": "c44f13228e0f6b825309670b0757a469b16f5acbb775f76cb4e163b9851ef7ee",
+      "metrics": {
+        "seconds": 29.0,
+        "cuts": [],
+        "cutCount": 0,
+        "openingChange": 0.3,
+        "audio": {
+          "seconds": 28.88,
+          "peakDbFS": -8.7,
+          "quiet": [
+            [
+              0.36,
+              0.68
+            ],
+            [
+              1.24,
+              1.48
+            ],
+            [
+              3.68,
+              4.08
+            ],
+            [
+              5.92,
+              6.16
+            ],
+            [
+              6.48,
+              6.72
+            ],
+            [
+              7.4,
+              7.72
+            ],
+            [
+              8.44,
+              8.68
+            ],
+            [
+              10.96,
+              11.44
+            ],
+            [
+              12.36,
+              12.64
+            ],
+            [
+              17.08,
+              17.72
+            ]
+          ],
+          "accents": [
+            0.16,
+            0.68,
+            1.48,
+            2.0,
+            2.56,
+            3.28,
+            4.08,
+            4.56,
+            5.04,
+            7.88,
+            8.24,
+            8.76,
+            9.32,
+            10.4,
+            11.64
+          ],
+          "nearCuts": [],
+          "status": "measured",
+          "classes": [
+            [
+              1.0,
+              2.98,
+              "voice",
+              0.96
+            ],
+            [
+              4.5,
+              5.97,
+              "voice",
+              0.5
+            ],
+            [
+              7.0,
+              7.97,
+              "voice",
+              0.41
+            ],
+            [
+              8.5,
+              9.97,
+              "voice",
+              0.41
+            ],
+            [
+              11.0,
+              17.98,
+              "voice",
+              0.98
+            ],
+            [
+              18.0,
+              20.98,
+              "voice",
+              0.97
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "platform": "Instagram Reels",
+      "page": 201351483,
+      "credit": "https://commons.wikimedia.org/?curid=201351483",
+      "license": "Public domain",
+      "post": "https://www.instagram.com/reel/DV_iUNqkTI5/",
+      "onChart": false,
+      "date": "2026-12-24",
+      "digest": "2b4a03fbfe83c4fbd80e53462eba0a64031c954d1b4965fcd73dee8f357bcfc5",
+      "metrics": {
+        "seconds": 28.75,
+        "cuts": [
+          5.875,
+          7.0,
+          8.125,
+          9.375,
+          10.5,
+          11.625,
+          12.875,
+          14.0,
+          15.125,
+          16.375,
+          17.5,
+          18.625,
+          19.875,
+          21.0,
+          22.125,
+          24.125,
+          24.5
+        ],
+        "cutCount": 17,
+        "openingChange": 4.3,
+        "audio": {
+          "status": "missing_or_undecodable"
+        }
+      }
     }
   ],
   "seen": [
     172779670,
     172774494,
     205032735,
-    204355980
+    204355980,
+    199524388,
+    201351483
   ]
 }
