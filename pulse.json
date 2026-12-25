@@ -1,9 +1,9 @@
 {
   "schema": "429-public-v1",
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "status": {
     "TikTok": "measured",
-    "Instagram Reels": "missing_or_undecodable"
+    "Instagram Reels": "measured"
   },
   "lessons": [
     {
@@ -656,6 +656,120 @@
           "status": "missing_or_undecodable"
         }
       }
+    },
+    {
+      "platform": "TikTok",
+      "page": 190979420,
+      "credit": "https://commons.wikimedia.org/?curid=190979420",
+      "license": "Public domain",
+      "post": "https://www.tiktok.com/@scientificamerican/video/7583121828953033998",
+      "onChart": false,
+      "date": "2026-12-25",
+      "digest": "83a9b3055325b2bda793d47fe860728a49ecd9e147a1822deb9bc0e38e77e830",
+      "metrics": {
+        "seconds": 17.875,
+        "cuts": [],
+        "cutCount": 0,
+        "openingChange": 5.4,
+        "audio": {
+          "seconds": 17.86,
+          "peakDbFS": -13.5,
+          "quiet": [],
+          "accents": [],
+          "nearCuts": [],
+          "status": "measured",
+          "classes": []
+        }
+      }
+    },
+    {
+      "platform": "Instagram Reels",
+      "page": 201018700,
+      "credit": "https://commons.wikimedia.org/?curid=201018700",
+      "license": "Public domain",
+      "post": "https://www.instagram.com/reel/DXu7fOICE4i/",
+      "onChart": false,
+      "date": "2026-12-25",
+      "digest": "35551a6d7f48ac49f3c55ab9485af57280cac82ff8eb270e8045b6c201867a0b",
+      "metrics": {
+        "seconds": 55.625,
+        "cuts": [],
+        "cutCount": 0,
+        "openingChange": 3.2,
+        "audio": {
+          "seconds": 55.81,
+          "peakDbFS": -1.1,
+          "quiet": [
+            [
+              0.0,
+              1.36
+            ],
+            [
+              4.24,
+              4.64
+            ],
+            [
+              11.52,
+              12.0
+            ],
+            [
+              19.04,
+              19.64
+            ],
+            [
+              25.28,
+              25.56
+            ],
+            [
+              31.16,
+              32.24
+            ],
+            [
+              32.84,
+              33.08
+            ],
+            [
+              34.16,
+              34.76
+            ],
+            [
+              35.96,
+              36.2
+            ],
+            [
+              39.04,
+              39.64
+            ]
+          ],
+          "accents": [
+            1.4,
+            4.68,
+            7.28,
+            8.68,
+            12.04,
+            12.76,
+            13.28,
+            18.72,
+            19.68,
+            21.92,
+            22.6,
+            23.04,
+            23.32,
+            24.12,
+            25.6
+          ],
+          "nearCuts": [],
+          "status": "measured",
+          "classes": [
+            [
+              0.5,
+              55.81,
+              "voice",
+              1.0
+            ]
+          ]
+        }
+      }
     }
   ],
   "seen": [
@@ -664,6 +778,8 @@
     205032735,
     204355980,
     199524388,
-    201351483
+    201351483,
+    190979420,
+    201018700
   ]
 }
