@@ -1,7 +1,7 @@
 {
   "date": "2026-12-25",
   "attempted": true,
-  "status": "reserved",
+  "status": "video_only",
   "lessons": [
     {
       "id": "1LE4Se3nt_Q",
@@ -180,13 +180,57 @@
         ]
       ],
       "referenceChannel": "kaye.creatives"
+    },
+    {
+      "id": "oV0DPzqHu0Y",
+      "provider": "gemini-3.1-flash-lite",
+      "date": "2026-12-25",
+      "duration": 15,
+      "video": true,
+      "audio": false,
+      "beats": [
+        [
+          0,
+          "action",
+          "setup",
+          "low_angle",
+          "hard_cut",
+          "unknown"
+        ],
+        [
+          2,
+          "unknown",
+          "attempt",
+          "detail",
+          "hard_cut",
+          "unknown"
+        ],
+        [
+          4,
+          "unknown",
+          "reveal",
+          "eye_level_close",
+          "hard_cut",
+          "unknown"
+        ],
+        [
+          13,
+          "unknown",
+          "resolution",
+          "wide",
+          "hard_cut",
+          "unknown"
+        ]
+      ],
+      "referenceChannel": "mshaffuan"
     }
   ],
   "seen": [
     "1LE4Se3nt_Q",
     "ZTjBZtDXtR0",
     "_RnItaygUjU",
-    "5PPPx5oe-Ag"
+    "5PPPx5oe-Ag",
+    "oV0DPzqHu0Y"
   ],
   "columns": [
     "second",
