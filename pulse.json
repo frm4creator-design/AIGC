@@ -1,122 +1,11 @@
 {
   "schema": "429-public-v1",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "status": {
     "TikTok": "no_new_eligible_copy",
     "Instagram Reels": "measured"
   },
   "lessons": [
-    {
-      "platform": "TikTok",
-      "page": 205032735,
-      "credit": "https://commons.wikimedia.org/?curid=205032735",
-      "license": "CC BY-SA 4.0",
-      "post": "https://vt.tiktok.com/ZSG9BGsU7/",
-      "onChart": false,
-      "date": "2026-12-23",
-      "digest": "020585b4ac27e92f8aee866f30b36a63c18af75a8cd6b39a69acd99af73d9dcf",
-      "metrics": {
-        "seconds": 60.0,
-        "cuts": [
-          3.375,
-          28.875
-        ],
-        "cutCount": 2,
-        "openingChange": 5.2,
-        "audio": {
-          "seconds": 60.0,
-          "peakDbFS": -10.8,
-          "quiet": [],
-          "accents": [
-            1.64,
-            1.92,
-            2.92,
-            4.4,
-            7.44,
-            12.16,
-            12.96,
-            16.68,
-            17.8,
-            22.12,
-            26.84,
-            27.6,
-            31.76,
-            37.8,
-            38.52
-          ],
-          "nearCuts": [],
-          "status": "measured",
-          "classes": [
-            [
-              0.5,
-              1.48,
-              "voice",
-              0.41
-            ],
-            [
-              5.0,
-              6.97,
-              "voice",
-              0.89
-            ],
-            [
-              10.0,
-              11.47,
-              "voice",
-              0.67
-            ],
-            [
-              15.0,
-              16.48,
-              "voice",
-              0.74
-            ],
-            [
-              19.5,
-              20.48,
-              "voice",
-              0.74
-            ],
-            [
-              31.0,
-              33.48,
-              "ambient",
-              0.5
-            ],
-            [
-              35.5,
-              36.48,
-              "ambient",
-              0.41
-            ],
-            [
-              36.5,
-              37.48,
-              "ambient",
-              0.41
-            ],
-            [
-              37.5,
-              38.48,
-              "voice",
-              0.5
-            ],
-            [
-              39.5,
-              40.48,
-              "ambient",
-              0.41
-            ],
-            [
-              43.5,
-              44.98,
-              "voice",
-              0.67
-            ]
-          ]
-        }
-      }
-    },
     {
       "platform": "Instagram Reels",
       "page": 204355980,
@@ -732,6 +621,171 @@
           ]
         }
       }
+    },
+    {
+      "platform": "Instagram Reels",
+      "page": 193357546,
+      "credit": "https://commons.wikimedia.org/?curid=193357546",
+      "license": "Public domain",
+      "post": "https://www.instagram.com/reel/DZDQX8nEarL/",
+      "onChart": false,
+      "date": "2026-12-28",
+      "digest": "a3e6abe7f1a4d4625cca0630b85e4f781600abc953749822cfa9e6a5a10ccc84",
+      "metrics": {
+        "seconds": 30.125,
+        "cuts": [
+          1.375,
+          2.5,
+          3.5,
+          4.75,
+          6.375,
+          7.375,
+          8.125,
+          8.75,
+          9.375,
+          13.875,
+          16.375,
+          18.75,
+          19.25,
+          19.75,
+          21.0,
+          22.5,
+          23.375,
+          25.75
+        ],
+        "cutCount": 19,
+        "openingChange": 7.1,
+        "audio": {
+          "seconds": 30.21,
+          "peakDbFS": -0.7,
+          "quiet": [
+            [
+              25.96,
+              26.24
+            ],
+            [
+              29.84,
+              30.2
+            ]
+          ],
+          "accents": [
+            2.48,
+            2.8,
+            6.88,
+            9.36,
+            9.68,
+            11.08,
+            14.32,
+            20.6,
+            23.08,
+            23.68,
+            26.56
+          ],
+          "nearCuts": [
+            [
+              2.5,
+              2.48
+            ],
+            [
+              9.375,
+              9.36
+            ]
+          ],
+          "status": "measured",
+          "classes": [
+            [
+              0.0,
+              3.98,
+              "voice",
+              0.94
+            ],
+            [
+              3.5,
+              4.47,
+              "music",
+              0.94
+            ],
+            [
+              4.5,
+              5.97,
+              "voice",
+              0.85
+            ],
+            [
+              4.5,
+              5.47,
+              "music",
+              0.5
+            ],
+            [
+              6.5,
+              7.47,
+              "voice",
+              0.8
+            ],
+            [
+              6.5,
+              7.47,
+              "music",
+              0.41
+            ],
+            [
+              8.0,
+              11.47,
+              "voice",
+              0.96
+            ],
+            [
+              11.5,
+              13.97,
+              "music",
+              0.67
+            ],
+            [
+              13.0,
+              15.97,
+              "voice",
+              0.85
+            ],
+            [
+              14.0,
+              14.97,
+              "music",
+              0.5
+            ],
+            [
+              15.0,
+              16.98,
+              "music",
+              0.96
+            ],
+            [
+              16.0,
+              17.98,
+              "voice",
+              0.85
+            ],
+            [
+              18.0,
+              19.98,
+              "voice",
+              0.67
+            ],
+            [
+              20.0,
+              21.48,
+              "voice",
+              0.5
+            ],
+            [
+              22.5,
+              27.98,
+              "voice",
+              0.97
+            ]
+          ]
+        }
+      }
     }
   ],
   "seen": [
@@ -744,6 +798,7 @@
     190979420,
     201018700,
     197490366,
-    193391639
+    193391639,
+    193357546
   ]
 }
