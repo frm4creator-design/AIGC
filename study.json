@@ -1496,7 +1496,7 @@
       ],
       "hits": 4,
       "path": "README.md",
-      "rev": "e603808fe8bc71c7c887c18bcba4c650e20d4036"
+      "rev": "d0a3e496b523a6729911a69e78f7b61f26384cfc"
     },
     "Breakthrough/PySceneDetect": {
       "content": "78471a94e4cc4390060e18ecf3a8f0c640803e3c80952415494330a63dcdf8d2",
@@ -1517,7 +1517,7 @@
       ],
       "hits": 3,
       "path": "doc/ffmpeg.texi",
-      "rev": "17390c2aafca07f5706fd072cc947e185706e8ee"
+      "rev": "4bb39122545d627f11db62ff3fb503c1d27218aa"
     },
     "OpenMontageInc/OpenMontage": {
       "content": "d43c81529e823e8ec8e355754a92052333cb950698d558b7bc3f6f78d63bc6ee",
