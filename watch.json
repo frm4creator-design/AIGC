@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "attempted": true,
-  "status": "video_only",
+  "status": "reserved",
   "lessons": [
     {
       "id": "1LE4Se3nt_Q",
@@ -292,6 +292,6 @@
     "edit",
     "sound"
   ],
-  "candidate": "T4pOMlM4Aa4",
-  "referenceChannel": "kaye.creatives"
+  "candidate": "_9j1ImKgfw4",
+  "referenceChannel": "mshaffuan"
 }
