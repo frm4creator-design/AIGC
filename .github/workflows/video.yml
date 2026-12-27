@@ -1,8 +1,10 @@
 name: Study one public Short
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '11 2 * * *'
+  workflow_call:
+    secrets:
+      AIGC_GEMINI_FREE_KEY:
+        required: false
   push:
     branches: [main]
     paths: [.github/workflows/video.yml]

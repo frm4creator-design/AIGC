@@ -1,8 +1,7 @@
 name: Measure licensed short videos
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '47 1 * * *'
+  workflow_call:
   push:
     branches: [main]
     paths:

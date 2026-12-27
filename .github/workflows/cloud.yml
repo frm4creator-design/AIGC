@@ -2,7 +2,7 @@ name: Cloud research
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 1 * * *'
+    - cron: '0 23 * * *'  # 07:00 Malaysia time (UTC+8)
   push:
     branches: [main]
     paths: [cloud.py, discovery.py, sources.json, study.py, .github/workflows/cloud.yml]
@@ -62,3 +62,19 @@ jobs:
             git commit -m "Record public study evidence and experiment priorities"
             git push origin HEAD:refs/heads/cloud-notes
           fi
+  review-short:
+    needs: submit-notes
+    if: github.event_name == 'schedule'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/video.yml
+    secrets:
+      AIGC_GEMINI_FREE_KEY: ${{ secrets.AIGC_GEMINI_FREE_KEY }}
+  measure-clips:
+    needs: [submit-notes, review-short]
+    if: >-
+      !cancelled() && github.event_name == 'schedule' &&
+      needs.submit-notes.result == 'success'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/pulse.yml
