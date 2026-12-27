@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
 import shortform as sf
+from study import MY
 
 # Keep channels separate. A story reference need not be a tool review.
 CHANNELS = {
@@ -160,7 +161,7 @@ def yt_listing(name, read, now, previous):
 
 def short_study(old, now, read):
     """Rank discoveries within each chart and keep a bounded comparison window."""
-    day = dt.datetime.fromtimestamp(now, dt.timezone.utc).date().isoformat()
+    day = dt.datetime.fromtimestamp(now, MY).date().isoformat()
     history = [v for v in old.get("rotation", []) if v[0] != day][-6:]
     seen = {key for _, keys in history for key in keys}
     samples, new_keys, platforms = {}, [], {}
@@ -238,7 +239,7 @@ def short_study(old, now, read):
 
 
 def collect(old, now, get=fetch, read=None):
-    day = dt.datetime.fromtimestamp(now, dt.timezone.utc).date().isoformat()
+    day = dt.datetime.fromtimestamp(now, MY).date().isoformat()
     if (old.get("date") == day and old.get("collector") == 2 and
             (old.get("samples") or old.get("shortForm", {}).get("samples"))):
         return old

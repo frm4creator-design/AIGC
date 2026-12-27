@@ -255,7 +255,7 @@ def evidence(pool, docs):
 
 
 def cycle(root, old, study, docs, select):
-    """Two trials per UTC date, no repeats against the same studio inputs."""
+    """Two trials per Malaysia date, no repeats against the same studio inputs."""
     day = study["day"]
     previous = old.get("discovery", {})
     rev = revision(root)

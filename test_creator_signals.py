@@ -32,6 +32,17 @@ def sample(url):
 
 
 class TestCreator(unittest.TestCase):
+    def test_morning_refresh_rolls_over_before_utc_midnight(self):
+        now = int(dt.datetime(2026, 12, 27, 23, tzinfo=dt.timezone.utc).timestamp())
+        yesterday = dict(date="2026-12-27", collector=2, samples={"prior": [now-86400, 1]})
+        report = cs.collect(yesterday, now, lambda url: b"")
+        self.assertEqual(report["date"], "2026-12-28")
+        self.assertEqual(report["sampledUTC"], now)
+        chart = cs.short_study({}, now, lambda url: "")
+        self.assertEqual(chart["rotation"][-1][0], report["date"])
+        report["samples"] = {"observed": [now, 1]}
+        self.assertIs(report, cs.collect(report, now+3600, None))
+
     def test_first_sample_separates_sources_and_no_title(self):
         study = cs.collect({}, NOW, sample)
         self.assertEqual(len(study["unavailable"]), len(cs.CHANNELS)+1)

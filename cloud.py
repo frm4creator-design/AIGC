@@ -179,7 +179,7 @@ def report(old, today, model=infer, documents=None):
 
 def main():
     old = previous()
-    today = dt.datetime.now(dt.timezone.utc).date()
+    today = dt.datetime.now(study.MY).date()
     # Run inference on the weekly study only. All other rankings are local term counts.
     last = old.get("lastModelAttempt")
     due = today.weekday() == 0 and last != today.isoformat()

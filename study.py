@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
+MY = dt.timezone(dt.timedelta(hours=8))
 HERE = Path(__file__).resolve().parent
 PROJECT = "frm4creator-design/Aidrama"
 REPO = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*")
@@ -94,7 +95,7 @@ def discover(entries, day):
 
 
 def render(entries, live=False, search=False):
-    today = dt.datetime.now(dt.timezone.utc).date()
+    today = dt.datetime.now(MY).date()
     mode = "Live check" if live else "Offline reading list"
     out = [f"# AIGC · {mode} · {today}", "",
            "Compare with the last reviewed revision. Test a change before adopting it.",
