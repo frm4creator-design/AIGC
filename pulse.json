@@ -1,118 +1,11 @@
 {
   "schema": "429-public-v1",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "status": {
     "TikTok": "no_new_eligible_copy",
     "Instagram Reels": "measured"
   },
   "lessons": [
-    {
-      "platform": "Instagram Reels",
-      "page": 172774494,
-      "credit": "https://commons.wikimedia.org/?curid=172774494",
-      "license": "CC0",
-      "post": "https://www.instagram.com/reel/DNaxQ3BziMb/",
-      "onChart": false,
-      "date": "2026-12-22",
-      "digest": "9b33305ef4608dcb633a242bcc6e815add7b612e44bbf1beea913fcc15a4ad09",
-      "metrics": {
-        "seconds": 28.5,
-        "cuts": [],
-        "cutCount": 0,
-        "openingChange": 0.0,
-        "audio": {
-          "seconds": 28.37,
-          "peakDbFS": 0.0,
-          "quiet": [
-            [
-              0.92,
-              1.68
-            ],
-            [
-              2.36,
-              3.6
-            ],
-            [
-              4.68,
-              5.16
-            ],
-            [
-              6.24,
-              7.44
-            ],
-            [
-              8.28,
-              8.92
-            ],
-            [
-              9.72,
-              10.76
-            ],
-            [
-              11.84,
-              12.2
-            ],
-            [
-              13.04,
-              14.2
-            ],
-            [
-              16.6,
-              17.68
-            ],
-            [
-              18.96,
-              19.44
-            ]
-          ],
-          "accents": [
-            0.2,
-            1.68,
-            3.64,
-            4.28,
-            5.24,
-            5.92,
-            7.44,
-            7.72,
-            9.28,
-            9.56,
-            10.76,
-            11.28,
-            12.28,
-            12.76,
-            14.2
-          ],
-          "nearCuts": [],
-          "status": "measured",
-          "classes": [
-            [
-              0.0,
-              2.98,
-              "voice",
-              1.0
-            ],
-            [
-              3.0,
-              6.97,
-              "voice",
-              1.0
-            ],
-            [
-              7.0,
-              24.48,
-              "voice",
-              1.0
-            ],
-            [
-              24.5,
-              27.98,
-              "voice",
-              1.0
-            ]
-          ]
-        }
-      }
-    },
     {
       "platform": "TikTok",
       "page": 205032735,
@@ -779,6 +672,66 @@
           ]
         }
       }
+    },
+    {
+      "platform": "Instagram Reels",
+      "page": 193391639,
+      "credit": "https://commons.wikimedia.org/?curid=193391639",
+      "license": "Public domain",
+      "post": "https://www.instagram.com/reel/DVD4Biyjnud/",
+      "onChart": false,
+      "date": "2026-12-27",
+      "digest": "450a55bee2b5d3796f7b4540cc412c13e87c31227308a053e2ff7185637b52d3",
+      "metrics": {
+        "seconds": 26.875,
+        "cuts": [
+          0.125,
+          6.125,
+          6.75,
+          8.125,
+          10.25,
+          12.125,
+          13.875,
+          20.5
+        ],
+        "cutCount": 8,
+        "openingChange": 6.0,
+        "audio": {
+          "seconds": 27.07,
+          "peakDbFS": -4.0,
+          "quiet": [
+            [
+              0.0,
+              0.72
+            ]
+          ],
+          "accents": [
+            0.76
+          ],
+          "nearCuts": [],
+          "status": "measured",
+          "classes": [
+            [
+              0.0,
+              27.07,
+              "music",
+              1.0
+            ],
+            [
+              21.0,
+              22.48,
+              "voice",
+              0.5
+            ],
+            [
+              22.5,
+              23.48,
+              "voice",
+              0.5
+            ]
+          ]
+        }
+      }
     }
   ],
   "seen": [
@@ -790,6 +743,7 @@
     201351483,
     190979420,
     201018700,
-    197490366
+    197490366,
+    193391639
   ]
 }
