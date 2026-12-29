@@ -1,130 +1,11 @@
 {
   "schema": "429-public-v1",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "status": {
     "TikTok": "no_new_eligible_copy",
     "Instagram Reels": "measured"
   },
   "lessons": [
-    {
-      "platform": "TikTok",
-      "page": 199524388,
-      "credit": "https://commons.wikimedia.org/?curid=199524388",
-      "license": "Public domain",
-      "post": "https://www.tiktok.com/@beautiful_chaos_24_7/video/7250842190782516522",
-      "onChart": false,
-      "date": "2026-12-24",
-      "digest": "c44f13228e0f6b825309670b0757a469b16f5acbb775f76cb4e163b9851ef7ee",
-      "metrics": {
-        "seconds": 29.0,
-        "cuts": [],
-        "cutCount": 0,
-        "openingChange": 0.3,
-        "audio": {
-          "seconds": 28.88,
-          "peakDbFS": -8.7,
-          "quiet": [
-            [
-              0.36,
-              0.68
-            ],
-            [
-              1.24,
-              1.48
-            ],
-            [
-              3.68,
-              4.08
-            ],
-            [
-              5.92,
-              6.16
-            ],
-            [
-              6.48,
-              6.72
-            ],
-            [
-              7.4,
-              7.72
-            ],
-            [
-              8.44,
-              8.68
-            ],
-            [
-              10.96,
-              11.44
-            ],
-            [
-              12.36,
-              12.64
-            ],
-            [
-              17.08,
-              17.72
-            ]
-          ],
-          "accents": [
-            0.16,
-            0.68,
-            1.48,
-            2.0,
-            2.56,
-            3.28,
-            4.08,
-            4.56,
-            5.04,
-            7.88,
-            8.24,
-            8.76,
-            9.32,
-            10.4,
-            11.64
-          ],
-          "nearCuts": [],
-          "status": "measured",
-          "classes": [
-            [
-              1.0,
-              2.98,
-              "voice",
-              0.96
-            ],
-            [
-              4.5,
-              5.97,
-              "voice",
-              0.5
-            ],
-            [
-              7.0,
-              7.97,
-              "voice",
-              0.41
-            ],
-            [
-              8.5,
-              9.97,
-              "voice",
-              0.41
-            ],
-            [
-              11.0,
-              17.98,
-              "voice",
-              0.98
-            ],
-            [
-              18.0,
-              20.98,
-              "voice",
-              0.97
-            ]
-          ]
-        }
-      }
-    },
     {
       "platform": "Instagram Reels",
       "page": 201351483,
@@ -652,6 +533,94 @@
           ]
         }
       }
+    },
+    {
+      "platform": "Instagram Reels",
+      "page": 181004550,
+      "credit": "https://commons.wikimedia.org/?curid=181004550",
+      "license": "CC0",
+      "post": "https://www.instagram.com/reel/C_D4p1yOZE8/",
+      "onChart": false,
+      "date": "2026-12-30",
+      "digest": "4ca0d5cccf0e209e01d4b44664b170920dad778ea0dcd64e36caea8d704e7c52",
+      "metrics": {
+        "seconds": 50.875,
+        "cuts": [
+          4.125,
+          5.25,
+          12.75,
+          13.125,
+          14.25,
+          15.25,
+          16.0,
+          16.75,
+          17.125,
+          17.625,
+          21.375,
+          26.5,
+          28.75,
+          31.625,
+          32.625,
+          43.0,
+          45.625,
+          46.0
+        ],
+        "cutCount": 19,
+        "openingChange": 6.5,
+        "audio": {
+          "seconds": 50.99,
+          "peakDbFS": 0.0,
+          "quiet": [
+            [
+              46.72,
+              47.36
+            ],
+            [
+              48.44,
+              50.96
+            ]
+          ],
+          "accents": [
+            1.48,
+            5.08,
+            9.16,
+            13.28,
+            21.48,
+            25.56,
+            29.44,
+            29.72,
+            33.68,
+            34.44,
+            38.4,
+            45.84,
+            46.6,
+            47.36
+          ],
+          "nearCuts": [
+            [
+              13.125,
+              13.28
+            ],
+            [
+              21.375,
+              21.48
+            ],
+            [
+              46.0,
+              45.84
+            ]
+          ],
+          "status": "measured",
+          "classes": [
+            [
+              0.0,
+              48.48,
+              "music",
+              1.0
+            ]
+          ]
+        }
+      }
     }
   ],
   "seen": [
@@ -666,6 +635,7 @@
     197490366,
     193391639,
     193357546,
-    192570381
+    192570381,
+    181004550
   ]
 }
