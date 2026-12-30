@@ -1,48 +1,11 @@
 {
   "schema": "429-public-v1",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "status": {
     "TikTok": "no_new_eligible_copy",
     "Instagram Reels": "measured"
   },
   "lessons": [
-    {
-      "platform": "Instagram Reels",
-      "page": 201351483,
-      "credit": "https://commons.wikimedia.org/?curid=201351483",
-      "license": "Public domain",
-      "post": "https://www.instagram.com/reel/DV_iUNqkTI5/",
-      "onChart": false,
-      "date": "2026-12-24",
-      "digest": "2b4a03fbfe83c4fbd80e53462eba0a64031c954d1b4965fcd73dee8f357bcfc5",
-      "metrics": {
-        "seconds": 28.75,
-        "cuts": [
-          5.875,
-          7.0,
-          8.125,
-          9.375,
-          10.5,
-          11.625,
-          12.875,
-          14.0,
-          15.125,
-          16.375,
-          17.5,
-          18.625,
-          19.875,
-          21.0,
-          22.125,
-          24.125,
-          24.5
-        ],
-        "cutCount": 17,
-        "openingChange": 4.3,
-        "audio": {
-          "status": "missing_or_undecodable"
-        }
-      }
-    },
     {
       "platform": "TikTok",
       "page": 190979420,
@@ -621,6 +584,49 @@
           ]
         }
       }
+    },
+    {
+      "platform": "Instagram Reels",
+      "page": 166948119,
+      "credit": "https://commons.wikimedia.org/?curid=166948119",
+      "license": "Public domain",
+      "post": "https://www.instagram.com/reel/DJ_ueGBuqnW/",
+      "onChart": false,
+      "date": "2026-12-31",
+      "digest": "1353571ac6406e7f01c837368a6f7b6c33ca2b6bb0fad10aed7e53e39f82dedb",
+      "metrics": {
+        "seconds": 15.0,
+        "cuts": [],
+        "cutCount": 0,
+        "openingChange": 3.3,
+        "audio": {
+          "seconds": 15.15,
+          "peakDbFS": -0.0,
+          "quiet": [
+            [
+              0.0,
+              7.68
+            ]
+          ],
+          "accents": [],
+          "nearCuts": [],
+          "status": "measured",
+          "classes": [
+            [
+              8.0,
+              8.97,
+              "voice",
+              0.67
+            ],
+            [
+              14.0,
+              15.15,
+              "voice",
+              0.85
+            ]
+          ]
+        }
+      }
     }
   ],
   "seen": [
@@ -636,6 +642,7 @@
     193391639,
     193357546,
     192570381,
-    181004550
+    181004550,
+    166948119
   ]
 }
