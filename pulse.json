@@ -1,9 +1,9 @@
 {
   "schema": "429-public-v1",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "status": {
     "TikTok": "no_new_eligible_copy",
-    "Instagram Reels": "measured"
+    "Instagram Reels": "no_new_eligible_copy"
   },
   "lessons": [
     {
