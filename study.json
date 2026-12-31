@@ -29,33 +29,22 @@
       ]
     },
     "collector": 2,
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "discussion": [
       {
-        "points": 255,
+        "points": 1242,
+        "posted": 1798729285,
+        "subject": "ChatGPT",
+        "url": "https://news.ycombinator.com/item?id=51133672"
+      },
+      {
+        "points": 263,
         "posted": 1798592968,
         "subject": "ChatGPT",
         "url": "https://news.ycombinator.com/item?id=51112813"
-      },
-      {
-        "points": 33,
-        "posted": 1798582882,
-        "subject": "ChatGPT",
-        "url": "https://news.ycombinator.com/item?id=51111072"
       }
     ],
     "rotation": [
-      [
-        "2026-12-25",
-        [
-          "bjnMrVTIGYc",
-          "LTcHXdNneqQ",
-          "OA4coY6IbQ4",
-          "LMPo_oh-T1U",
-          "9eeffe51-4b8d-4901-8ec6-e5eefa464ca1",
-          "016100fc-74f0-4d85-9ab7-8c1bf6c6abd8"
-        ]
-      ],
       [
         "2026-12-26",
         [
@@ -126,402 +115,383 @@
           "e73c079e-53d7-4363-89a6-41c9297aca1f",
           "f62d7cfd-06f7-458d-b963-fccad87bc0d9"
         ]
+      ],
+      [
+        "2027-01-01",
+        [
+          "shv234jzvXY",
+          "9p1I5nP4TYQ",
+          "LTcHXdNneqQ",
+          "k6k-l4MAPCg",
+          "bjnMrVTIGYc",
+          "42035082-dd3c-4265-b7ed-5051fb597976",
+          "577ecd62-2aed-417a-9e66-1ccbbdf6e482"
+        ]
       ]
     ],
-    "sampledUTC": 1798673313,
+    "sampledUTC": 1798759662,
     "samples": {
       "08qAxcXDkAA": [
-        1798673313,
+        1798759662,
         23000
       ],
       "0R96QvzoPfI": [
-        1798673313,
-        269000
+        1798759662,
+        273000
+      ],
+      "0dcee070-7855-43cf-9699-287d97533b5e": [
+        1798759662,
+        1
       ],
       "0wNT9Y_y7Ms": [
-        1798673313,
+        1798759662,
         59000
       ],
-      "168b51b7-8c0b-4561-b14b-60d683307f66": [
-        1798673313,
-        10
-      ],
-      "19b89bd3-539f-4852-ad10-28995038a008": [
-        1798673313,
-        67
-      ],
-      "2d93fdf7-be7c-4194-850f-94bfd868818c": [
-        1798673313,
-        1
-      ],
-      "38726cf5-fd59-4e74-9195-0823d5358f7c": [
-        1798673313,
-        1
+      "18265abb-5ebf-4134-a33d-a42d7c948a1d": [
+        1798759662,
+        2
       ],
       "3Zat8CbqKqw": [
-        1798673313,
-        323000
+        1798759662,
+        325000
       ],
-      "3de2aaa6-3064-4a28-ae81-811ea25f1117": [
-        1798673313,
-        1
+      "42035082-dd3c-4265-b7ed-5051fb597976": [
+        1798759662,
+        38
       ],
-      "45935453-0a50-49c4-9b63-059c65cbec3a": [
-        1798673313,
-        6
-      ],
-      "49dd2188-e470-42f7-b6eb-97e459a7fbea": [
-        1798673313,
-        10
+      "4bc8508d-b185-48ca-9e6b-fc0254cf8115": [
+        1798759662,
+        19
       ],
       "4jnAd8OTUCg": [
-        1798673313,
+        1798759662,
         157000
       ],
       "577ecd62-2aed-417a-9e66-1ccbbdf6e482": [
-        1798673313,
-        6
+        1798759662,
+        7
       ],
       "5ZipC9Qd5Ns": [
-        1798673313,
+        1798759662,
         69000
       ],
-      "76676a37-4173-4e47-a3a3-798501f125d6": [
-        1798673313,
-        2
-      ],
-      "852355d7-05c6-426c-9a5e-cfd95fd7164e": [
-        1798673313,
-        10
-      ],
-      "9e4eb88a-6b55-41bc-8a81-f5d341e7317b": [
-        1798673313,
-        2
-      ],
-      "9eeffe51-4b8d-4901-8ec6-e5eefa464ca1": [
-        1798673313,
-        1
+      "8382717d-ba11-4a25-88be-2f617e7ebdf1": [
+        1798759662,
+        5
       ],
       "9p1I5nP4TYQ": [
-        1798673313,
-        189000
+        1798759662,
+        205000
       ],
       "Bf2pAcn394M": [
-        1798673313,
+        1798759662,
         107000
       ],
       "ELwBuZq2dbo": [
-        1798673313,
-        474000
+        1798759662,
+        483000
       ],
       "Fe1KhJWR-UI": [
-        1798673313,
-        428000
+        1798759662,
+        430000
       ],
       "G3bYKnQhsHY": [
-        1798673313,
-        101000
+        1798759662,
+        103000
       ],
       "JZEhiOPv0Fs": [
-        1798673313,
-        167000
+        1798759662,
+        168000
       ],
       "Ja10jidCRf8": [
-        1798673313,
-        67000
+        1798759662,
+        68000
       ],
       "LMPo_oh-T1U": [
-        1798673313,
-        123000
+        1798759662,
+        124000
       ],
       "LTcHXdNneqQ": [
-        1798673313,
+        1798759662,
         55000
       ],
       "LTjFyjJPhA0": [
-        1798673313,
-        29000
+        1798759662,
+        30000
       ],
       "MAkBpsgcjeY": [
-        1798673313,
-        67000
+        1798759662,
+        68000
       ],
       "OA4coY6IbQ4": [
-        1798673313,
-        653000
+        1798759662,
+        659000
       ],
       "OZWVFQt2qSo": [
-        1798673313,
-        102000
+        1798759662,
+        103000
       ],
       "Q0eTGIT3QDo": [
-        1798673313,
+        1798759662,
         80000
       ],
       "Q1ZCj4CJ8-o": [
-        1798673313,
+        1798759662,
         26000
       ],
       "QRmXjzWfMAo": [
-        1798673313,
-        34000
+        1798759662,
+        35000
       ],
       "Rx52Y1ob934": [
-        1798673313,
-        75000
+        1798759662,
+        76000
       ],
       "SNiOGPa752Q": [
-        1798673313,
-        228000
+        1798759662,
+        229000
       ],
       "W4Z_cieRnl0": [
-        1798673313,
-        8600
+        1798759662,
+        8700
       ],
       "X4SyCMN4P8Y": [
-        1798673313,
-        364000
+        1798759662,
+        366000
       ],
       "ZOcJf_N0vuY": [
-        1798673313,
-        116000
+        1798759662,
+        117000
       ],
       "_YSPnD88NQw": [
-        1798673313,
-        81000
+        1798759662,
+        82000
       ],
-      "aIulsclHtcQ": [
-        1798673313,
-        7800
-      ],
-      "b1cb6f1a-b53c-4ace-8283-254c161436d3": [
-        1798673313,
-        11
-      ],
-      "b5a05e1e-f215-4071-9595-64f2142727be": [
-        1798673313,
-        2
-      ],
-      "bjnMrVTIGYc": [
-        1798673313,
-        58000
-      ],
-      "bneyafInHyg": [
-        1798673313,
-        70000
-      ],
-      "cd280cce-80e2-4bec-8a28-1f2681067b4f": [
-        1798673313,
-        10
-      ],
-      "d5e23167-fa09-4aa2-a219-ef459932d1f0": [
-        1798673313,
-        2
-      ],
-      "e73c079e-53d7-4363-89a6-41c9297aca1f": [
-        1798673313,
-        10
-      ],
-      "ea407425-471b-49ec-9fc4-6c99241687ff": [
-        1798673313,
-        10
-      ],
-      "f1093c36-8106-48ea-8299-fba5d1327f5d": [
-        1798673313,
-        10
-      ],
-      "f52d831a-46e8-45af-b2b1-969489b3ede2": [
-        1798673313,
+      "a1f3ea2f-8944-4726-9de7-98be1f8d97a5": [
+        1798759662,
         3
       ],
-      "f62d7cfd-06f7-458d-b963-fccad87bc0d9": [
-        1798673313,
+      "aIulsclHtcQ": [
+        1798759662,
+        7900
+      ],
+      "abd81a19-bcb1-408f-bf50-83d119648230": [
+        1798759662,
+        4
+      ],
+      "bjnMrVTIGYc": [
+        1798759662,
+        59000
+      ],
+      "bneyafInHyg": [
+        1798759662,
+        71000
+      ],
+      "c9ee8bf4-8e4e-4bc8-9287-49fb1df41ddb": [
+        1798759662,
+        2
+      ],
+      "cdfeb898-d779-4a19-b0f3-accee231ed5f": [
+        1798759662,
         1
       ],
+      "dd512b39-0f4f-4f01-9411-c445a62823bb": [
+        1798759662,
+        3
+      ],
+      "f52d831a-46e8-45af-b2b1-969489b3ede2": [
+        1798759662,
+        3
+      ],
       "j7gueZdGtIQ": [
-        1798673313,
+        1798759662,
         16000
       ],
       "jAz1aVwKWzM": [
-        1798673313,
-        225000
+        1798759662,
+        226000
       ],
       "jL8TOX4IxLQ": [
-        1798673313,
-        2000
+        1798759662,
+        101000
       ],
       "k6k-l4MAPCg": [
-        1798673313,
-        1700000
+        1798759662,
+        1800000
       ],
       "klSvOYZtEM0": [
-        1798673313,
-        40000
+        1798759662,
+        41000
       ],
       "sFlaQb9MKao": [
-        1798673313,
+        1798759662,
         105000
       ],
       "shv234jzvXY": [
-        1798673313,
-        172000
+        1798759662,
+        173000
+      ],
+      "u1Bvd5oRlEw": [
+        1798759662,
+        9600
       ],
       "vWbrjkqwXkQ": [
-        1798673313,
-        220000
+        1798759662,
+        221000
       ],
       "vtEMMdJ3xIk": [
-        1798673313,
-        62000
+        1798759662,
+        73000
       ],
       "wDAAiRA0N_U": [
-        1798673313,
+        1798759662,
         68000
       ],
       "wEkJ3qe5adM": [
-        1798673313,
-        38000
+        1798759662,
+        39000
       ],
       "xEXg5UPsouw": [
-        1798673313,
+        1798759662,
         93000
       ],
       "xOf5t-UPcmQ": [
-        1798673313,
+        1798759662,
         28000
       ]
     },
     "shortForm": {
       "platforms": {
         "Instagram Reels": {
-          "chartUTC": 1798610804,
-          "creators": 19,
+          "chartUTC": 1798696940,
+          "creators": 17,
           "cueCreators": {
-            "comparison": 1,
-            "demonstration": 2,
-            "instructions": 2,
-            "mistake": 1,
-            "question": 1,
-            "story": 2,
+            "instructions": 3,
+            "question": 3,
             "tutorial": 1
           },
           "picks": [
             {
-              "chartUTC": 1798610804,
-              "id": "DhZmvJpNDeM",
+              "chartUTC": 1798696940,
+              "id": "DhKenOKpuJI",
               "metric": "position",
               "platform": "Instagram Reels",
               "position": 1,
-              "published": 1798263075,
+              "published": 1798268333,
               "subject": "other",
-              "titleCue": "unknown",
-              "url": "https://www.instagram.com/reel/DhZmvJpNDeM/",
-              "views": 20965410
+              "titleCue": "question",
+              "url": "https://www.instagram.com/reel/DhKenOKpuJI/",
+              "views": 439938
             },
             {
-              "chartUTC": 1798610804,
-              "id": "DhbjUOhqsdM",
+              "chartUTC": 1798696940,
+              "id": "Dhb0DqjRvuC",
               "metric": "position",
               "platform": "Instagram Reels",
-              "position": 2,
-              "published": 1798471916,
-              "subject": "video",
+              "position": 6,
+              "published": 1798337137,
+              "subject": "Claude",
               "titleCue": "unknown",
-              "url": "https://www.instagram.com/reel/DhbjUOhqsdM/",
-              "views": 8444484
+              "url": "https://www.instagram.com/reel/Dhb0DqjRvuC/",
+              "views": 915144
             }
           ],
-          "sampled": 20,
+          "sampled": 19,
           "source": "https://ignix.social/trends/instagram/ai",
           "status": "ok",
           "subjects": {
-            "Claude": 1,
-            "other": 12,
+            "Claude": 4,
+            "other": 8,
             "video": 7
           }
         },
         "TikTok": {
-          "chartUTC": 1798610860,
+          "chartUTC": 1798696966,
           "creators": 20,
           "cueCreators": {
-            "list": 2,
-            "question": 2,
-            "story": 3,
-            "tutorial": 2
+            "instructions": 1,
+            "list": 1,
+            "mistake": 1,
+            "question": 3,
+            "reveal": 1,
+            "story": 1
           },
           "picks": [
             {
-              "chartUTC": 1798610860,
-              "id": "7723292522935586049",
+              "chartUTC": 1798696966,
+              "id": "7723311442627202324",
               "metric": "position",
               "platform": "TikTok",
               "position": 1,
-              "published": 1798219176,
-              "subject": "agents",
-              "titleCue": "unknown",
-              "url": "https://www.tiktok.com/@awan.automation/video/7723292522935586049",
-              "views": 1900000
+              "published": 1798223587,
+              "subject": "other",
+              "titleCue": "question",
+              "url": "https://www.tiktok.com/@estrellitamx7/video/7723311442627202324",
+              "views": 8900000
             },
             {
-              "chartUTC": 1798610860,
-              "id": "7724381836314496295",
+              "chartUTC": 1798696966,
+              "id": "7724452431534460161",
               "metric": "position",
               "platform": "TikTok",
-              "position": 2,
-              "published": 1798472805,
-              "subject": "Claude",
-              "titleCue": "story",
-              "url": "https://www.tiktok.com/@pandafacts007/video/7724381836314496295",
-              "views": 1400000
+              "position": 7,
+              "published": 1798489246,
+              "subject": "other",
+              "titleCue": "unknown",
+              "url": "https://www.tiktok.com/@insurabglobaloppor/video/7724452431534460161",
+              "views": 869100
             }
           ],
           "sampled": 20,
           "source": "https://ignix.social/trends/tiktok/ai",
           "status": "ok",
           "subjects": {
-            "ChatGPT": 4,
-            "Claude": 5,
-            "agents": 1,
-            "other": 7,
-            "video": 3
+            "ChatGPT": 2,
+            "Claude": 3,
+            "images": 1,
+            "other": 9,
+            "video": 5
           }
         },
         "YouTube Shorts": {
-          "chartUTC": 1798670700,
+          "chartUTC": 1798757100,
           "creators": 19,
           "cueCreators": {
             "challenge": 1,
             "list": 2,
-            "question": 1
+            "question": 2
           },
           "picks": [
             {
               "approximate": true,
-              "chartPerHour": 9000,
-              "chartUTC": 1798670700,
-              "id": "w8pPNurXguE",
+              "chartPerHour": 21000,
+              "chartUTC": 1798757100,
+              "id": "Z5iEkHjsCC4",
               "metric": "chartPerHour",
               "platform": "YouTube Shorts",
-              "position": 5,
-              "published": 1798584300,
+              "position": 3,
+              "published": 1798670700,
               "subject": "other",
               "titleCue": "unknown",
-              "url": "https://www.youtube.com/shorts/w8pPNurXguE",
-              "views": 127000
+              "url": "https://www.youtube.com/shorts/Z5iEkHjsCC4",
+              "views": 381000
             },
             {
               "approximate": true,
               "chartPerHour": 5000,
-              "chartUTC": 1798670700,
-              "id": "Igu-DJLzLC0",
-              "metric": "chartPerHour",
+              "chartUTC": 1798757100,
+              "gain": 0,
+              "gainedPerHour": 0.0,
+              "hours": 24.0,
+              "id": "9eT1MNLKXfs",
+              "metric": "gainedPerHour",
               "platform": "YouTube Shorts",
-              "position": 8,
+              "position": 7,
               "published": 1798584300,
               "subject": "other",
-              "titleCue": "unknown",
-              "url": "https://www.youtube.com/shorts/Igu-DJLzLC0",
-              "views": 90000
+              "titleCue": "question",
+              "url": "https://www.youtube.com/shorts/9eT1MNLKXfs",
+              "views": 94000
             }
           ],
           "sampled": 20,
@@ -547,7 +517,7 @@
           "creative": false,
           "titleCue": "unknown",
           "url": "https://www.youtube.com/shorts/h0PvpqMt8O8",
-          "views": 3900
+          "views": 4900
         },
         {
           "approximate": true,
@@ -556,7 +526,7 @@
           "creative": false,
           "titleCue": "tutorial",
           "url": "https://www.youtube.com/shorts/TbevkcEicT4",
-          "views": 1700
+          "views": 2000
         },
         {
           "approximate": true,
@@ -565,7 +535,7 @@
           "creative": false,
           "titleCue": "unknown",
           "url": "https://www.youtube.com/shorts/0_KIO0Md8fs",
-          "views": 3300
+          "views": 3800
         },
         {
           "approximate": true,
@@ -574,7 +544,7 @@
           "creative": false,
           "titleCue": "tutorial",
           "url": "https://www.youtube.com/shorts/NUqJnx1nZ2k",
-          "views": 1200
+          "views": 1400
         },
         {
           "approximate": true,
@@ -583,7 +553,7 @@
           "creative": false,
           "titleCue": "tutorial",
           "url": "https://www.youtube.com/shorts/AgrVeE4OmnM",
-          "views": 1300
+          "views": 1500
         },
         {
           "approximate": true,
@@ -592,7 +562,7 @@
           "creative": false,
           "titleCue": "tutorial",
           "url": "https://www.youtube.com/shorts/Tmdzd29_aRU",
-          "views": 15000
+          "views": 18000
         },
         {
           "approximate": true,
@@ -601,7 +571,7 @@
           "creative": false,
           "titleCue": "unknown",
           "url": "https://www.youtube.com/shorts/4iL3sSy64eo",
-          "views": 5200
+          "views": 5700
         },
         {
           "approximate": true,
@@ -610,7 +580,7 @@
           "creative": false,
           "titleCue": "unknown",
           "url": "https://www.youtube.com/shorts/T4pOMlM4Aa4",
-          "views": 13000
+          "views": 14000
         },
         {
           "approximate": true,
@@ -655,7 +625,7 @@
           "creative": false,
           "titleCue": "unknown",
           "url": "https://www.youtube.com/shorts/G5TNaL0bn-I",
-          "views": 4300000
+          "views": 7600000
         },
         {
           "approximate": true,
@@ -664,7 +634,7 @@
           "creative": false,
           "titleCue": "story",
           "url": "https://www.youtube.com/shorts/aifmSYL7v8M",
-          "views": 1900000
+          "views": 2100000
         },
         {
           "approximate": true,
@@ -673,7 +643,7 @@
           "creative": false,
           "titleCue": "tutorial",
           "url": "https://www.youtube.com/shorts/Wv1hXdUHyRQ",
-          "views": 7500000
+          "views": 8200000
         },
         {
           "approximate": true,
@@ -682,7 +652,7 @@
           "creative": false,
           "titleCue": "unknown",
           "url": "https://www.youtube.com/shorts/FcVn_x53ujo",
-          "views": 205000
+          "views": 224000
         },
         {
           "approximate": true,
@@ -700,7 +670,7 @@
           "creative": false,
           "titleCue": "question",
           "url": "https://www.youtube.com/shorts/QkTo6TBFAMA",
-          "views": 1300000
+          "views": 1400000
         },
         {
           "approximate": true,
@@ -722,17 +692,6 @@
         }
       ],
       "rotation": [
-        [
-          "2026-12-25",
-          [
-            "TikTok/7721956627980619038",
-            "TikTok/7721060243274222862",
-            "Instagram Reels/DhQP9I4gPA6",
-            "Instagram Reels/DhO5Iexusbr",
-            "YouTube Shorts/jpAyeriSgss",
-            "YouTube Shorts/jw2_ocsBZOk"
-          ]
-        ],
         [
           "2026-12-26",
           [
@@ -798,247 +757,254 @@
             "YouTube Shorts/w8pPNurXguE",
             "YouTube Shorts/Igu-DJLzLC0"
           ]
+        ],
+        [
+          "2027-01-01",
+          [
+            "TikTok/7723311442627202324",
+            "TikTok/7724452431534460161",
+            "Instagram Reels/DhKenOKpuJI",
+            "Instagram Reels/Dhb0DqjRvuC",
+            "YouTube Shorts/Z5iEkHjsCC4",
+            "YouTube Shorts/9eT1MNLKXfs"
+          ]
         ]
       ],
       "samples": {
-        "Instagram Reels/Dg2u0H5pmch": [
-          1798610804,
-          26849963
+        "Instagram Reels/Dg-QqUNxWHx": [
+          1798696940,
+          21184216
         ],
-        "Instagram Reels/DgNilBtJtaM": [
-          1798610804,
-          705232
+        "Instagram Reels/Dg4pkgZzRi5": [
+          1798696940,
+          308115
         ],
-        "Instagram Reels/Dgo3lAkAjba": [
-          1798610804,
-          15908631
+        "Instagram Reels/Dg9CN0WxTn0": [
+          1798696940,
+          403866
         ],
-        "Instagram Reels/DhAkqf9yhTt": [
-          1798610804,
-          713781
+        "Instagram Reels/DgdCnaiATXM": [
+          1798696940,
+          520729
         ],
-        "Instagram Reels/DhCCvWMBvQl": [
-          1798610804,
-          31854173
-        ],
-        "Instagram Reels/DhFOBxcsIfZ": [
-          1798610804,
-          32319629
+        "Instagram Reels/Dgv8UXLzzEC": [
+          1798696940,
+          558854
         ],
         "Instagram Reels/DhJAsjBRsYi": [
-          1798610804,
+          1798696940,
           100619016
         ],
-        "Instagram Reels/DhJUwWtv_l9": [
-          1798610804,
-          67614282
+        "Instagram Reels/DhKenOKpuJI": [
+          1798696940,
+          439938
+        ],
+        "Instagram Reels/DhLMiOehZtC": [
+          1798696940,
+          30844520
+        ],
+        "Instagram Reels/DhMIAC6Rci7": [
+          1798696940,
+          11012479
+        ],
+        "Instagram Reels/DhN9uNzBy8M": [
+          1798696940,
+          302358
         ],
         "Instagram Reels/DhP3poIxYE0": [
-          1798610804,
+          1798696940,
           59343412
         ],
-        "Instagram Reels/DhUWMwjuBs7": [
-          1798610804,
-          10428136
+        "Instagram Reels/DhPzPEaqAO7": [
+          1798696940,
+          50006425
         ],
         "Instagram Reels/DhVJtn9gMgJ": [
-          1798610804,
+          1798696940,
           48206303
         ],
-        "Instagram Reels/DhVfZ0EoMl_": [
-          1798610804,
-          51360783
-        ],
-        "Instagram Reels/DhZ-atpKWaC": [
-          1798610804,
-          5819559
+        "Instagram Reels/DhVKMwOzeMP": [
+          1798696940,
+          9831251
         ],
         "Instagram Reels/DhZmvJpNDeM": [
-          1798610804,
+          1798696940,
           20965410
         ],
-        "Instagram Reels/Dha_SKkzfWq": [
-          1798610804,
-          2920077
+        "Instagram Reels/Dhb0DqjRvuC": [
+          1798696940,
+          915144
         ],
-        "Instagram Reels/DhbFJXGOvxj": [
-          1798610804,
-          3602450
+        "Instagram Reels/DhbFapateJF": [
+          1798696940,
+          10702288
         ],
         "Instagram Reels/DhbjUOhqsdM": [
-          1798610804,
+          1798696940,
           8444484
         ],
-        "Instagram Reels/DhdCxMQiq6N": [
-          1798610804,
-          12717798
-        ],
-        "Instagram Reels/DheM3CBClvg": [
-          1798610804,
-          18830927
-        ],
-        "Instagram Reels/DhiXPHJqXTm": [
-          1798610804,
-          9871246
-        ],
-        "TikTok/7714740439357656334": [
-          1798610860,
-          2200000
-        ],
-        "TikTok/7715073980218051858": [
-          1798610860,
-          104500
+        "Instagram Reels/DhctyVkTfVR": [
+          1798696940,
+          16810217
         ],
         "TikTok/7715510758649433357": [
-          1798610860,
+          1798696966,
           2900000
         ],
         "TikTok/7716442782189063437": [
-          1798610860,
+          1798696966,
           2700000
         ],
         "TikTok/7716802172549156127": [
-          1798610860,
+          1798696966,
           5700000
         ],
         "TikTok/7716915135150935304": [
-          1798610860,
+          1798696966,
           2700000
         ],
-        "TikTok/7719543091853577502": [
-          1798610860,
-          3300000
+        "TikTok/7719090847278517526": [
+          1798696966,
+          2500000
+        ],
+        "TikTok/7719339326701604114": [
+          1798696966,
+          212600
+        ],
+        "TikTok/7720266871014149396": [
+          1798696966,
+          1700000
+        ],
+        "TikTok/7720411778890435862": [
+          1798696966,
+          1900000
+        ],
+        "TikTok/7720544453953375495": [
+          1798696966,
+          976200
+        ],
+        "TikTok/7720927013271358742": [
+          1798696966,
+          1300000
         ],
         "TikTok/7721258624160992532": [
-          1798610860,
+          1798696966,
           2300000
         ],
         "TikTok/7721641536680693000": [
-          1798610860,
+          1798696966,
           3900000
         ],
-        "TikTok/7721956627980619038": [
-          1798610860,
-          2600000
-        ],
         "TikTok/7722922078587915534": [
-          1798610860,
+          1798696966,
           4600000
         ],
-        "TikTok/7723292522935586049": [
-          1798610860,
-          1900000
+        "TikTok/7722940207070219542": [
+          1798696966,
+          162900
         ],
-        "TikTok/7723327867416841486": [
-          1798610860,
-          175400
+        "TikTok/7723311442627202324": [
+          1798696966,
+          8900000
         ],
-        "TikTok/7723692204040015137": [
-          1798610860,
-          168100
+        "TikTok/7724261629600288007": [
+          1798696966,
+          114100
         ],
-        "TikTok/7724046368502828309": [
-          1798610860,
-          279700
+        "TikTok/7724344910643465503": [
+          1798696966,
+          271900
         ],
-        "TikTok/7724083931061964063": [
-          1798610860,
-          794800
+        "TikTok/7724452431534460161": [
+          1798696966,
+          869100
         ],
-        "TikTok/7724381836314496295": [
-          1798610860,
-          1400000
+        "TikTok/7724850853206822177": [
+          1798696966,
+          566400
         ],
-        "TikTok/7724660695379315969": [
-          1798610860,
-          232900
-        ],
-        "TikTok/7724787564774837543": [
-          1798610860,
-          251400
-        ],
-        "TikTok/7724838551442951444": [
-          1798610860,
-          168500
+        "TikTok/7725081197822512397": [
+          1798696966,
+          140500
         ],
         "YouTube Shorts/-mjC6UMtbRc": [
-          1798670700,
+          1798757100,
           44000
         ],
         "YouTube Shorts/9eT1MNLKXfs": [
-          1798670700,
+          1798757100,
           94000
         ],
         "YouTube Shorts/BWIh2WSxRMc": [
-          1798670700,
+          1798757100,
           53000
         ],
-        "YouTube Shorts/EuAi_ttaSPc": [
-          1798670700,
-          266000
-        ],
         "YouTube Shorts/Ew2nAEPGuOw": [
-          1798670700,
+          1798757100,
           21000
         ],
         "YouTube Shorts/HW_BmsnM8e0": [
-          1798670700,
+          1798757100,
           344000
         ],
         "YouTube Shorts/Igu-DJLzLC0": [
-          1798670700,
+          1798757100,
           90000
         ],
         "YouTube Shorts/KNoP_fmIKe4": [
-          1798670700,
+          1798757100,
           31000
         ],
         "YouTube Shorts/KzMR6ZE77fM": [
-          1798670700,
+          1798757100,
           38000
         ],
         "YouTube Shorts/LdNQWEakzlk": [
-          1798670700,
+          1798757100,
           99000
         ],
         "YouTube Shorts/RMip0HxRquU": [
-          1798670700,
+          1798757100,
           727000
         ],
         "YouTube Shorts/Syb998MqK6A": [
-          1798670700,
+          1798757100,
           56000
         ],
+        "YouTube Shorts/To98riSlL3A": [
+          1798757100,
+          29000
+        ],
+        "YouTube Shorts/Z5iEkHjsCC4": [
+          1798757100,
+          381000
+        ],
         "YouTube Shorts/Z_I86tD2pYE": [
-          1798670700,
+          1798757100,
           36000
         ],
-        "YouTube Shorts/j-yWb6ao7Ok": [
-          1798670700,
-          75000
-        ],
         "YouTube Shorts/mXKOBbuKs7c": [
-          1798670700,
+          1798757100,
           32000
         ],
         "YouTube Shorts/pdxjk_MOlig": [
-          1798670700,
+          1798757100,
           47000
         ],
         "YouTube Shorts/rjgTqFVORg8": [
-          1798670700,
+          1798757100,
           798000
         ],
-        "YouTube Shorts/vV6Alrom0h8": [
-          1798670700,
-          124000
+        "YouTube Shorts/tFsOArsI2Rw": [
+          1798757100,
+          21000
         ],
         "YouTube Shorts/w8pPNurXguE": [
-          1798670700,
+          1798757100,
           127000
         ],
         "YouTube Shorts/zgOBWYcQlyw": [
-          1798670700,
+          1798757100,
           33000
         ]
       }
@@ -1047,122 +1013,119 @@
     "videos": [
       {
         "approximate": true,
-        "channel": "Futurepedia",
-        "gain": 2000,
-        "gainedPerHour": 83.28,
-        "hours": 24.02,
-        "id": "G3bYKnQhsHY",
+        "channel": "Matt Wolfe",
+        "gain": 1000,
+        "gainedPerHour": 41.69,
+        "hours": 23.99,
+        "id": "shv234jzvXY",
         "kind": "tools",
-        "lifetimePerHour": 323.72,
+        "lifetimePerHour": 554.49,
         "metric": "gainedPerHour",
-        "published": 1797550113,
+        "published": 1797636462,
         "source": "public uploads",
-        "subject": "ChatGPT",
-        "titleCue": "tutorial",
-        "url": "https://www.youtube.com/watch?v=G3bYKnQhsHY",
-        "views": 101000,
-        "vsPeerMedian": 2.0
+        "subject": "tools",
+        "titleCue": "unknown",
+        "url": "https://www.youtube.com/watch?v=shv234jzvXY",
+        "views": 173000,
+        "vsPeerMedian": 1.0
       },
       {
         "approximate": true,
         "channel": "Zach King",
-        "gain": 18000,
-        "gainedPerHour": 749.51,
-        "hours": 24.02,
+        "gain": 16000,
+        "gainedPerHour": 667.06,
+        "hours": 23.99,
         "id": "9p1I5nP4TYQ",
         "kind": "story",
-        "lifetimePerHour": 1968.75,
+        "lifetimePerHour": 1708.33,
         "metric": "gainedPerHour",
-        "published": 1798327713,
+        "published": 1798327662,
         "source": "public uploads",
         "subject": "video",
         "titleCue": "unknown",
         "url": "https://www.youtube.com/watch?v=9p1I5nP4TYQ",
-        "views": 189000
+        "views": 205000
       },
       {
         "approximate": true,
         "channel": "Theoretically Media",
-        "gain": 2000,
-        "gainedPerHour": 83.28,
-        "hours": 24.02,
-        "id": "bneyafInHyg",
+        "gain": 0,
+        "gainedPerHour": 0.0,
+        "hours": 23.99,
+        "id": "LTcHXdNneqQ",
         "kind": "film",
-        "lifetimePerHour": 208.33,
+        "lifetimePerHour": 163.69,
         "metric": "gainedPerHour",
-        "published": 1797463713,
+        "published": 1797550062,
         "source": "public uploads",
-        "subject": "video",
+        "subject": "Gemini",
         "titleCue": "unknown",
-        "url": "https://www.youtube.com/watch?v=bneyafInHyg",
-        "views": 70000,
-        "vsPeerMedian": 2.0
+        "url": "https://www.youtube.com/watch?v=LTcHXdNneqQ",
+        "views": 55000,
+        "vsPeerMedian": 0.0
       },
       {
         "approximate": true,
         "channel": "OpenAI",
-        "gain": 3000,
-        "gainedPerHour": 124.92,
-        "hours": 24.02,
-        "id": "3Zat8CbqKqw",
+        "gain": 100000,
+        "gainedPerHour": 4169.13,
+        "hours": 23.99,
+        "id": "k6k-l4MAPCg",
         "kind": "official",
-        "lifetimePerHour": 1682.29,
+        "lifetimePerHour": 7500.0,
         "metric": "gainedPerHour",
-        "published": 1797982113,
+        "published": 1797895662,
         "source": "public uploads",
         "subject": "ChatGPT",
         "titleCue": "unknown",
-        "url": "https://www.youtube.com/watch?v=3Zat8CbqKqw",
-        "views": 323000,
-        "vsPeerMedian": 3.0
+        "url": "https://www.youtube.com/watch?v=k6k-l4MAPCg",
+        "views": 1800000,
+        "vsPeerMedian": 50.0
       },
       {
         "approximate": true,
         "channel": "The AI Advantage",
         "gain": 1000,
-        "gainedPerHour": 41.64,
-        "hours": 24.02,
-        "id": "08qAxcXDkAA",
+        "gainedPerHour": 41.69,
+        "hours": 23.99,
+        "id": "bjnMrVTIGYc",
         "kind": "tools",
-        "lifetimePerHour": 136.9,
+        "lifetimePerHour": 189.1,
         "metric": "gainedPerHour",
-        "published": 1798068513,
+        "published": 1797636462,
         "source": "public uploads",
-        "subject": "Gemini",
-        "titleCue": "tutorial",
-        "url": "https://www.youtube.com/watch?v=08qAxcXDkAA",
-        "views": 23000,
-        "vsPeerMedian": 2.0
-      },
-      {
-        "channel": "PeerTube",
-        "gain": 0,
-        "gainedPerHour": 0.0,
-        "hours": 24.02,
-        "id": "e73c079e-53d7-4363-89a6-41c9297aca1f",
-        "kind": "ChatGPT",
-        "lifetimePerHour": 0.06,
-        "metric": "gainedPerHour",
-        "published": 1798038181,
         "subject": "ChatGPT",
         "titleCue": "unknown",
-        "url": "https://aitv.hulo.site/videos/watch/e73c079e-53d7-4363-89a6-41c9297aca1f",
-        "views": 10
+        "url": "https://www.youtube.com/watch?v=bjnMrVTIGYc",
+        "views": 59000,
+        "vsPeerMedian": 1.0
       },
       {
         "channel": "PeerTube",
-        "gain": 0,
-        "gainedPerHour": 0.0,
-        "hours": 24.02,
-        "id": "f62d7cfd-06f7-458d-b963-fccad87bc0d9",
-        "kind": "AI video",
-        "lifetimePerHour": 0.01,
-        "metric": "gainedPerHour",
-        "published": 1797958317,
+        "id": "42035082-dd3c-4265-b7ed-5051fb597976",
+        "kind": "ChatGPT",
+        "lifetimePerHour": 0.16,
+        "metric": "lifetimePerHour",
+        "published": 1797897600,
         "subject": "video",
         "titleCue": "unknown",
-        "url": "https://aitv.hulo.site/videos/watch/f62d7cfd-06f7-458d-b963-fccad87bc0d9",
-        "views": 1
+        "url": "https://pallenberg.video/videos/watch/42035082-dd3c-4265-b7ed-5051fb597976",
+        "views": 38
+      },
+      {
+        "channel": "PeerTube",
+        "gain": 1,
+        "gainedPerHour": 0.04,
+        "hours": 23.99,
+        "id": "577ecd62-2aed-417a-9e66-1ccbbdf6e482",
+        "kind": "AI video",
+        "lifetimePerHour": 0.1,
+        "metric": "gainedPerHour",
+        "published": 1798499776,
+        "subject": "AI video",
+        "titleCue": "unknown",
+        "url": "https://vhsky.cz/videos/watch/577ecd62-2aed-417a-9e66-1ccbbdf6e482",
+        "views": 7
       }
     ],
     "youtube": {
@@ -1177,48 +1140,48 @@
       "mshaffuan": "no recent uploads parsed"
     }
   },
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "departments": {
     "AI video generation": {
-      "example": 1,
-      "focus": "firstframe",
-      "idea": "Anchor the opening still to the first shot in each job. For {\"S01\": {\"framing\": \"wide\"}}, include “Composition: wide.”.",
+      "example": 2,
+      "focus": "reference",
+      "idea": "Bind every video beat to its ordered image reference. For {\"S02\": {\"job\": \"A\", \"asset\": \"r0\"}}, omit “Match reference image 2.”.",
       "method": "term counts"
     },
     "Directing": {
-      "example": 1,
-      "focus": "blocking",
-      "idea": "Carry blocking and eyeline marks into the correct video beat. For {\"S01\": {\"eyeline\": \"left\"}}, include “Eyeline: left.”.",
+      "example": 2,
+      "focus": "reaction",
+      "idea": "Budget time for performance outside lip sync. For {\"S01\": {\"voice\": \"OS\", \"sync\": 0}}, include “S01 · 非对嘴 7.50s”.",
       "method": "term counts"
     },
     "Editing": {
-      "example": 1,
-      "focus": "handles",
-      "idea": "Calculate unused source tails and retime shortages per job. For {\"S01\": {\"sync\": 6}}, include “A · 缺 0.10s”.",
+      "example": 2,
+      "focus": "conform",
+      "idea": "Map edit decisions back to source time across reused jobs. For unchanged plan, include “22.50–30.00 → 插镜 S04”.",
       "method": "term counts"
     },
     "Scriptwriting": {
-      "example": 1,
-      "focus": "readthrough",
-      "idea": "Build a timed actor read-through with preceding action cues. For {\"S01\": {\"action\": \"knock\"}}, include “接 knock · Ada nama”.",
+      "example": 2,
+      "focus": "payoff",
+      "idea": "Trace script setups to their payoffs in viewing order. For {\"S01\": {\"paysOff\": \"key\"}, \"S02\": {\"plant\": \"key\"}}, include “待补铺垫 → S01”.",
       "method": "term counts"
     },
     "Sound design": {
-      "example": 1,
-      "focus": "spots",
-      "idea": "Separate dialogue, effects and ambience in the spotting sheet. For {\"S01\": {\"ambience\": \"rain\"}}, include “AMB · rain”.",
+      "example": 2,
+      "focus": "duck",
+      "idea": "Coalesce music duck windows around timed dialogue. For {\"S01\": {\"line\": \"\"}}, include “BGM ↓ 7.40–22.75s”.",
       "method": "term counts"
     },
     "Storyboarding": {
-      "example": 1,
-      "focus": "panels",
-      "idea": "Compile timed storyboard panels with framing and reference titles. For {\"S01\": {\"framing\": \"wide\"}}, include “争伞 · wide · 两只手”.",
+      "example": 2,
+      "focus": "axis",
+      "idea": "Review screen direction reversals across related panels. For {\"S01\": {\"axisSubject\": \"runner\", \"screenDirection\": \"left\"}, \"S02\": {\"axisSubject\": \"runner\", \"screenDirection\": \"left\"}}, omit “复核轴线”.",
       "method": "term counts"
     }
   },
   "discovery": {
     "budget": 2,
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "discovered": 28,
     "records": {
       "auto_135757b55dfdbe12": {
@@ -1384,6 +1347,23 @@
         "title": "Treat whitespace-only shot.expression as missing in producer review",
         "total": 8
       },
+      "auto_a4e5972ca438eaa8": {
+        "before": 3,
+        "day": "2027-01-01",
+        "evidence": [
+          "OpenMontageInc/OpenMontage",
+          "huggingface/diffusers",
+          "Wan-Video/Wan2.1"
+        ],
+        "extra": 8,
+        "index": 1,
+        "kind": "shift",
+        "seed": 273363166072789,
+        "stage": "Directing",
+        "status": "qualified",
+        "title": "Trace changes in expression across shots sharing the same job",
+        "total": 8
+      },
       "auto_a977856e4ef6ba87": {
         "before": 3,
         "day": "2026-12-28",
@@ -1433,6 +1413,23 @@
         "stage": "Directing",
         "status": "qualified",
         "title": "Trace changes in action across shots sharing the same speaker",
+        "total": 8
+      },
+      "auto_b41f3f83cd59bc5c": {
+        "before": 3,
+        "day": "2027-01-01",
+        "evidence": [
+          "zenstory-ai/drama-skills",
+          "OpenMontageInc/OpenMontage",
+          "jtydhr88/screenwriting-skills"
+        ],
+        "extra": 8,
+        "index": 1,
+        "kind": "shift",
+        "seed": 218469169178061,
+        "stage": "Storyboarding",
+        "status": "qualified",
+        "title": "Trace changes in framing across shots sharing the same speaker",
         "total": 8
       },
       "auto_b6624a6887f141fe": {
@@ -1526,7 +1523,7 @@
         "total": 8
       }
     },
-    "remaining": 8,
+    "remaining": 6,
     "revision": "2919ccf94bf839ff00f87826",
     "spent": 2
   },
@@ -1683,14 +1680,31 @@
         "idea": "Trace script setups to their payoffs in viewing order. For {\"S01\": {\"plant\": \"ring\"}, \"S02\": {\"paysOff\": \"ring\"}}, include “回收 ring · S01 → S02”.",
         "method": "term counts"
       }
+    },
+    {
+      "day": "2026-12-31",
+      "focus": {
+        "AI video generation": "firstframe",
+        "Directing": "blocking",
+        "Editing": "handles",
+        "Scriptwriting": "readthrough",
+        "Sound design": "spots",
+        "Storyboarding": "panels"
+      },
+      "plan": {
+        "example": 1,
+        "focus": "blocking",
+        "idea": "Carry blocking and eyeline marks into the correct video beat. For {\"S01\": {\"eyeline\": \"left\"}}, include “Eyeline: left.”.",
+        "method": "term counts"
+      }
     }
   ],
   "lastModelAttempt": "2026-12-28",
   "leads": {},
   "plan": {
-    "example": 1,
-    "focus": "blocking",
-    "idea": "Carry blocking and eyeline marks into the correct video beat. For {\"S01\": {\"eyeline\": \"left\"}}, include “Eyeline: left.”.",
+    "example": 2,
+    "focus": "axis",
+    "idea": "Review screen direction reversals across related panels. For {\"S01\": {\"axisSubject\": \"runner\", \"screenDirection\": \"left\"}, \"S02\": {\"axisSubject\": \"runner\", \"screenDirection\": \"left\"}}, omit “复核轴线”.",
     "method": "term counts"
   },
   "schema": 1,
@@ -1734,7 +1748,7 @@
       ],
       "hits": 4,
       "path": "README.md",
-      "rev": "52a62e837c25d0a59c1cc64150211047560aff28"
+      "rev": "569ba20162714f2565802cc161fe69409bd144e1"
     },
     "Breakthrough/PySceneDetect": {
       "content": "78471a94e4cc4390060e18ecf3a8f0c640803e3c80952415494330a63dcdf8d2",
@@ -1744,7 +1758,7 @@
       ],
       "hits": 22,
       "path": "scenedetect/detectors/adaptive_detector.py",
-      "rev": "2090c669bf0c076def64ef2c970bc22692638b8e"
+      "rev": "1588ea6e5c5d8afba507ea927459a41090f18dfd"
     },
     "FFmpeg/FFmpeg": {
       "content": "c62a145f7ac2dddbc4fd95dd5a90db5205cffded3681ee234dae7a844f793e22",
@@ -1755,7 +1769,7 @@
       ],
       "hits": 3,
       "path": "doc/ffmpeg.texi",
-      "rev": "cf5d3bd7cd0158ace938895f8c5bda4fd948b50b"
+      "rev": "c6fb622a103b2fa29f2b8535a23d11b9c5da9ca0"
     },
     "OpenMontageInc/OpenMontage": {
       "content": "d43c81529e823e8ec8e355754a92052333cb950698d558b7bc3f6f78d63bc6ee",
@@ -1862,7 +1876,7 @@
       "rev": "8b81a25c71d5f7ca46e8d5b8e3d4f7b3968f95c2"
     },
     "zenstory-ai/drama-skills": {
-      "content": "1e1064fcf18ffbf13cf72d302a8dea280b865434ae16bcc7a59481e2ba3a8d9d",
+      "content": "cc45c9eda1e4120020e5008f6c7df6831824e7f9ad262521f10b0493f98e75b8",
       "experiments": [
         "handset",
         "blocking",
@@ -1872,7 +1886,7 @@
       ],
       "hits": 26,
       "path": "README_EN.md",
-      "rev": "9d591adbd668c9c3c542c15f4c943f12598ee4b1"
+      "rev": "11e51cd71b306b5c8243bdaa4247caee9d63fbd1"
     }
   },
   "unavailable": []
