@@ -1,58 +1,8 @@
 {
   "date": "2027-01-02",
   "attempted": true,
-  "status": "reserved",
+  "status": "video_only",
   "lessons": [
-    {
-      "id": "1LE4Se3nt_Q",
-      "date": "2026-12-22",
-      "provider": "vidIQ",
-      "duration": 21,
-      "video": true,
-      "audio": true,
-      "beats": [
-        [
-          0,
-          "challenge",
-          "setup",
-          "selfie",
-          "inset",
-          "voice_over_beat"
-        ],
-        [
-          5,
-          "unknown",
-          "attempt",
-          "overhead",
-          "hard_cut",
-          "action_sync"
-        ],
-        [
-          8,
-          "unknown",
-          "attempt",
-          "detail",
-          "montage",
-          "action_sync"
-        ],
-        [
-          11,
-          "unknown",
-          "attempt",
-          "detail",
-          "hold",
-          "speech"
-        ],
-        [
-          15,
-          "unknown",
-          "comparison",
-          "split_screen",
-          "inset",
-          "pause"
-        ]
-      ]
-    },
     {
       "id": "ZTjBZtDXtR0",
       "provider": "gemini-3.1-flash-lite",
@@ -548,6 +498,49 @@
         ]
       ],
       "referenceChannel": "kaye.creatives"
+    },
+    {
+      "id": "TbevkcEicT4",
+      "provider": "gemini-3.1-flash-lite",
+      "date": "2027-01-02",
+      "duration": 22,
+      "video": true,
+      "audio": false,
+      "beats": [
+        [
+          0,
+          "question",
+          "setup",
+          "eye_level_close",
+          "hard_cut",
+          "unknown"
+        ],
+        [
+          4,
+          "unexpected_image",
+          "reveal",
+          "split_screen",
+          "split_screen",
+          "unknown"
+        ],
+        [
+          11,
+          "demonstration",
+          "attempt",
+          "screen",
+          "hard_cut",
+          "unknown"
+        ],
+        [
+          18,
+          "unknown",
+          "resolution",
+          "eye_level_close",
+          "hard_cut",
+          "unknown"
+        ]
+      ],
+      "referenceChannel": "kaye.creatives"
     }
   ],
   "seen": [
@@ -562,7 +555,8 @@
     "91l6uHwR2aU",
     "Tmdzd29_aRU",
     "h0PvpqMt8O8",
-    "0_KIO0Md8fs"
+    "0_KIO0Md8fs",
+    "TbevkcEicT4"
   ],
   "columns": [
     "second",
